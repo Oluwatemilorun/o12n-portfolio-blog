@@ -1,10 +1,15 @@
 <template>
   <div class="aside-wrapper">
     <div class="content">
-      <div class="outline-marker" ref="marker" />
-
+      <div class="outline-title">Got to Year</div>
+      <ul class="outline-list">
+        <li>
+          <a href="#" title="2024" class="outline-link">2024</a>
+        </li>
+      </ul>
+      <div class="outline-title">My Tags</div>
       <Suspense>
-        <Tags @click="handleTagClick" style="height: 200px;" />
+        <Tags @click="handleTagClick" style="height: 80%;" />
       </Suspense>
     </div>
   </div>
@@ -29,22 +34,31 @@ const handleTagClick = (tag: string) => {
   font-size: 13px;
   font-weight: 500;
 }
-.outline-marker {
-  position: absolute;
-  top: 32px;
-  left: -1px;
-  z-index: 0;
-  opacity: 0;
-  width: 2px;
-  border-radius: 2px;
-  height: 18px;
-  background-color: var(--vp-c-brand-1);
-  transition: top 0.25s cubic-bezier(0, 1, 0.5, 1), background-color 0.5s,
-    opacity 0.25s;
-}
 .outline-title {
   line-height: 32px;
   font-size: 14px;
   font-weight: 600;
+}
+.outline-link {
+  display: block;
+  line-height: 32px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--vp-c-text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.5s;
+  text-decoration: none;
+}
+.outline-link:hover,
+.outline-link.active {
+  color: var(--vp-c-text-1);
+  transition: color 0.25s;
+}
+.outline-list {
+  list-style: none;
+  margin: 10px 0;
+  padding: 0;
 }
 </style>

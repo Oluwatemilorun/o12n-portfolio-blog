@@ -1,43 +1,83 @@
 <template>
-  <div class="container">
-    <div class="aside">
-      <div class="aside-curtain" />
-      <div class="aside-container">
-        <div class="aside-content">
-          <HomeAside />
-        </div>
-      </div>
-    </div>
-
+  <div class="home-content">
+    <HomeSectionHeader
+      title="Knowledge Base"
+      subtitle="Learn. Document. Share."
+      class="escape-padding home-content-header"
+    />
+  
     <div class="content">
       <div class="content-container">
         
+      </div>
+      <div class="aside">
+        <div class="aside-container">
+          <div class="aside-content">
+            <HomeAside />
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </template>
 
-<script lang="ts" setup>
-
-</script>
+<script lang="ts" setup></script>
 
 <style scoped>
-.container {
+.home-content {
+  margin-top: 64px;
+  height: auto;
+}
+.home-content-header {
+  position: sticky;
+  top: calc(var(--vp-nav-height));
+  background-color: var(--vp-c-bg);
+  z-index: 1;
+}
+.escape-padding {
+  margin: 0 -24px;
+}
+@media (min-width: 640px) {
+  .escape-padding {
+    margin: 0 -48px;
+  }
+}
+@media (min-width: 960px) {
+  .escape-padding {
+    margin: 0 -64px;
+  }
+}
+.content {
   position: relative;
+  width: 100%;
+}
+@media (min-width: 960px) {
+  .content-container {
+    padding: 0 0 128px;
+  }
+}
+@media (min-width: 1280px) {
+  .content-container {
+    margin: 0;
+    min-width: 640px;
+  }
+}
+.content-container {
   margin: 0 auto;
+  min-height: 200px;
   width: 100%;
 }
 .aside {
   position: relative;
   display: none;
-  order: 2;
   flex-grow: 1;
   padding-left: 32px;
   width: 100%;
   max-width: 256px;
+  height: calc(100vh - var(--vp-nav-height) - 100px);
 }
 @media (min-width: 1280px) {
-  .container {
+  .content {
     display: flex;
     justify-content: center;
   }
@@ -46,10 +86,11 @@
   }
 }
 .aside-container {
-  position: absolute;
-  top: 0;
+  position: sticky;
+  top: calc(var(--vp-nav-height) * 2);
   padding-top: 48px;
   width: 224px;
+  /* height: 100%; */
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: none;
@@ -57,38 +98,9 @@
 .aside-container::-webkit-scrollbar {
   display: none;
 }
-.aside-curtain {
-  position: fixed;
-  bottom: 0;
-  z-index: 10;
-  width: 224px;
-  height: 32px;
-  background: linear-gradient(transparent, var(--vp-c-bg) 70%);
-}
 .aside-content {
   display: flex;
   flex-direction: column;
   padding-bottom: 32px;
-}
-.content {
-  position: relative;
-  margin: 0 auto;
-  width: 100%;
-}
-@media (min-width: 960px) {
-  .content {
-    padding: 0 32px 128px;
-  }
-}
-@media (min-width: 1280px) {
-  .content {
-    order: 1;
-    margin: 0;
-    min-width: 640px;
-  }
-}
-.content-container {
-  margin: 0 auto;
-  min-height: 200px;
 }
 </style>
