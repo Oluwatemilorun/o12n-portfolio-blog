@@ -8,3 +8,17 @@ export const metaData = {
   site,
   image: `${site}/og_image_000.jpg`,
 }
+
+/**
+ * Gitalk configuration for comments.
+ * 
+ * Comments are stored as GitHub Discussions under the {@link gitalk.category} category.
+ */
+export const gitalk = {
+  clientID: 'Iv23liRbgvC32SSOtrhU', // GitHub App client ID (public by design)
+  proxy: 'https://gitalk-proxy.temilorun.workers.dev',
+  owner: 'Oluwatemilorun',
+  repo: 'o12n-portfolio-blog',
+  admin: ['Oluwatemilorun'],
+  category: 'Blog comments',
+}
