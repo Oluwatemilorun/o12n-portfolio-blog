@@ -6,6 +6,7 @@ import { head } from './head'
 import { markdown } from './markdown'
 import { customElements } from './custom-elements'
 import { themeConfig } from './theme'
+import { ogHead, copyOgImages } from './og'
 
 const isBuild = process.argv.includes('build')
 
@@ -23,6 +24,8 @@ export default withMermaid(
     lastUpdated: true, // show last updated date and time.
     
     head, // <head> tag in the page HTML.
+    transformHead: ogHead, // per-page og:/twitter: tags, image from frontmatter `image`
+    buildEnd: copyOgImages, // copy each page's frontmatter `image` to /og/ for those tags
     markdown, // markdown parser options
     themeConfig, // theme configuration options
 
