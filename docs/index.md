@@ -15,12 +15,40 @@ hero:
   actions:
     - theme: brand
       text: Contact Me
-      link: /markdown-examples
+      link: /about/contact
     - theme: alt
       text: See My Works
       link: "#works"
 
 features:
+  - title: TRU <span class="feature-stack">Backend, Mobile</span>
+    icon:
+      src: /img/projects/tru.png
+      wrap: true
+      width: 36px
+    details: A social step counter app pairs with an ankle-based step tracker to helps users track their daily steps and achieve their fitness goals.
+
+  - title: FAAN GoCashless <span class="feature-stack">Backend</span>
+    icon:
+      src: /img/projects/faan-paystack.png
+      wrap: true
+      width: 36px
+    details: A web app to enable a cashless toll-fee collection system and payment of services at all the FAAN-managed airports in Nigeria.
+
+  - title: NIPOST Postmoni <span class="feature-stack">Backend</span>
+    icon:
+      src: /img/projects/postmoni.svg
+      wrap: true
+      width: 36px
+    details: A service that allows users in Nigeria send and receive money globally using the Universal Postal Union Interconnection Platform (UPU-IP) infrastructure.
+
+  - title: Teeblends <span class="feature-stack">Backend, Web</span>
+    icon:
+      src: /img/projects/teeblends.png
+      wrap: true
+      width: 40px
+    details: The online store for Teeblends Cosmetics, allowing users to browse and purchase products online.
+
   - title: VGCPORA <span class="feature-stack">Mobile</span>
     icon:
       src: /img/projects/vgcpora.png
