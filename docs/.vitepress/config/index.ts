@@ -7,12 +7,17 @@ import { markdown } from './markdown'
 import { customElements } from './custom-elements'
 import { themeConfig } from './theme'
 
+const isBuild = process.argv.includes('build')
+
 export default withMermaid(
   defineConfig({
     lang: metaData.lang,
     title: metaData.title,
     titleTemplate: `:title | ${metaData.title}`,
     description: metaData.description,
+
+    // We exclude posts in drafts from being built on production
+    srcExclude: isBuild ? ['drafts/**'] : [],
 
     cleanUrls: true, // remove the trailing .html from URLs.
     lastUpdated: true, // show last updated date and time.
