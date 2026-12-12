@@ -19,7 +19,7 @@
       </template>
 
       <template #doc-after>
-        <Comment v-if="frontmatter?.showComment ?? true" :key="md5(page.relativePath)" />
+        <Comment v-if="showComment" :key="md5(page.relativePath)" />
       </template>
       <template #aside-top>
         <ArticleMetadata v-if="frontmatter?.showArticleMetadata ?? true" :article="frontmatter" />
@@ -30,11 +30,19 @@
 
 <script lang="ts" setup>
   import DefaultTheme from 'vitepress/theme';
+  import { computed } from 'vue';
   import { useData } from 'vitepress';
   import md5 from 'blueimp-md5';
 
   const { Layout } = DefaultTheme;
   const { page, frontmatter } = useData();
+
+  /**
+   * Comments open only once a post is published and never in drafts.
+   */
+  const showComment = computed(
+    () => !page.value.relativePath.startsWith('drafts/') && (frontmatter.value?.showComment ?? true)
+  );
 </script>
 
 <style scoped></style>
