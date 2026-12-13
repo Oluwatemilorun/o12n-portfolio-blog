@@ -65,6 +65,15 @@ export function groupPostsByYear(posts: Post[]) {
   }, []);
 }
 
+/**
+ * Whether a post is archived.
+ *
+ * Archived posts live in `docs/archives/` and are left out of the home page post list.
+ */
+export function isArchived(post: Post) {
+  return post.url.startsWith('/archives/')
+}
+
 /** A tag or label, with the number of posts that have it. */
 export interface Term {
   name: string
