@@ -5,6 +5,7 @@ A personal blog and portfolio built with VitePress. Site content is in `docs/`, 
 ## Code
 
 - Follow the coding rules in `.claude/references/coding.md`.
+- Never give a component the same name as a page that uses it. Vue reads `tags-and-labels.md` as the component `TagsAndLabels`, so `<TagsAndLabels />` on that page renders the page inside itself until the browser throws "Maximum call stack size exceeded".
 - Write docstrings as a short one-line summary, then a blank line, then the details. Keep the summary line short: put anything else in the details. Do not add `@param` or `@returns` tags, because TypeScript already shows the types.
 
   ```ts
