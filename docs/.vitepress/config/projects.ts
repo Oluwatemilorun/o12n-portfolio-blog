@@ -1,10 +1,15 @@
 import type { DefaultTheme } from 'vitepress';
 
-/** A project card, in the shape the default theme's home features expect. */
+/**
+ * A project card, in the shape the default theme's home features expect.
+ *
+ * With `link`, the whole card is a link. The theme opens links to other sites in a new tab.
+ */
 interface Project {
   title: string;
   icon: DefaultTheme.FeatureIcon;
   details: string;
+  link?: string;
 }
 
 /**
