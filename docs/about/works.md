@@ -59,15 +59,20 @@ experience:
 
   - company: Rainbow Hub
     url: https://www.rainbowhub.studio/
-    role: Project Lead / Software Engineer
+    role: Software Engineer / Project Lead
     location: Akure, Nigeria
     start: May 2017
     end: Nov 2019
-    summary: I led client projects from scoping to delivery, and supervised developers and interns.
+    summary: I founded the company at university to build web and mobile apps for small businesses and local clients from design to deployment and launch. Led a team of five developers training and mentoring them throughout projects.
     highlights:
-      - Led client consulting, project scoping and delivery for enterprise clients.
+      - Led client consulting, project scoping and delivery, and was the only engineer on a client's real-money trivia game across its API, mobile app and admin dashboard.
+      - Built the game backend in Node.js, Express and MongoDB, with single-player, private and multiplayer modes over Socket.io, live leaderboards, and scheduled games that recover after a server restart.
+      - Built wallet funding, saved cards, bank transfers and cashouts with Paystack, secured with OTP checks and JWT auth that blocks two logins at once.
+      - Built the Android and iOS app in Vue, Vuex and Cordova, with Firebase Cloud Messaging push notifications and an in-app browser for payments.
+      - Built admin tools for bulk CSV question uploads, user management and transaction reports, and deployed the API to Heroku.
+      - Moved a training marketplace's public site to Nuxt, and built its course, sign-up and login pages.
       - Built web servers and reusable microservices in Ruby on Rails.
-    stack: [Ruby on Rails, Ruby]
+    stack: [Node.js, Express, TypeScript, JavaScript, MongoDB, Socket.io, Vue, Nuxt, Cordova, Paystack, Heroku, Ruby on Rails, Android, iOS, Flutter, Swift, Kotlin, PHP, MySQL, AWS]
 ---
 
 <HomeSectionHeader title="Experience" subtitle="Where I Have Worked.">
