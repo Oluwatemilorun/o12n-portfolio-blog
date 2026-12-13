@@ -12,11 +12,11 @@
 import { ref } from 'vue';
 
 const sentences = [
-  'I Build Software Tools.',
-  'I Write Scalable API Services.',
-  'I Build Android & iOS Apps.',
-  'I Build Desktop & Web Apps.',
-  'I Create, Transform, Destroy.',
+  'I Build Backends That Scale.',
+  'I Move Money With APIs.',
+  'I Ship Android & iOS Apps.',
+  'I Craft Web & Desktop Apps.',
+  'I Keep Deploys Boring.',
 ]
 
 const typingInterval = 500; // ms
