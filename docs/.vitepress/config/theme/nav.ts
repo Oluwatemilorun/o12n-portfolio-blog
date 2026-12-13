@@ -6,16 +6,18 @@ import fg from "fast-glob";
  * Any child directory in /categories becomes a category
  */
 const getCategories = (): DefaultTheme.NavItemWithLink[] => {
-  return fg.sync("docs/categories/*", {
-    onlyDirectories: true,
-    objectMode: true,
-  }).map(({ name }) => {
-    return {
-      link: `/categories/${name}`,
-      activeMatch: `/categories/${name}`,
-      text: name.replace(/\-/g, " "),
-    };
-  });
+  return fg
+    .sync("docs/categories/*", {
+      onlyDirectories: true,
+      objectMode: true,
+    })
+    .map(({ name }) => {
+      return {
+        link: `/categories/${name}`,
+        activeMatch: `/categories/${name}`,
+        text: name.replace(/\-/g, " "),
+      };
+    });
 };
 
 export const nav: DefaultTheme.Config["nav"] = [
@@ -27,10 +29,14 @@ export const nav: DefaultTheme.Config["nav"] = [
     text: "Knowledge Base",
     items: [
       { text: "Posts", link: "/posts", activeMatch: "/posts/" },
-      { text: "Tags & Labels", link: "/tags-and-labels", activeMatch: "/tags-and-labels" },
+      {
+        text: "Tags & Labels",
+        link: "/tags-and-labels",
+        activeMatch: "/tags-and-labels",
+      },
       { text: "Archives", link: "/archives/", activeMatch: "/archives/" },
     ],
-    activeMatch: '/posts/'
+    activeMatch: "/posts/",
   },
   {
     text: "About",
@@ -41,4 +47,3 @@ export const nav: DefaultTheme.Config["nav"] = [
     activeMatch: "/about/",
   },
 ];
-
