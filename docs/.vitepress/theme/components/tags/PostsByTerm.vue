@@ -1,7 +1,7 @@
 <template>
   <div class="posts-by-term" @click="onLinkClick">
     <Suspense>
-      <Tags :posts="allPosts" class="tag-cloud" @click="(name: string) => select({ kind: 'tag', name })" />
+      <Tags :terms="tags" class="tag-cloud" @click="(name: string) => select({ kind: 'tag', name })" />
     </Suspense>
 
     <section class="term-group">
@@ -50,6 +50,9 @@ import {
 
 /** Published and archived posts together, newest first. */
 const allPosts = [...publishedPosts, ...archivedPosts].sort((a, b) => b.date.time - a.date.time);
+
+/** Tags shown in the tag cloud. */
+const tags = countTerms(allPosts, "tags");
 
 /** Labels shown as chips. Tags are picked from the tag cloud instead. */
 const labels = countTerms(allPosts, "labels");

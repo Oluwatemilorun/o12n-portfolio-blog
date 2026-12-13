@@ -6,16 +6,14 @@
 import { computed, onMounted, onBeforeUnmount } from "vue";
 
 import { data as publishedPosts } from "../../posts.data.js";
-import { countTerms, type Post } from "../../helpers/posts";
+import { countTerms, type Term } from "../../helpers/posts";
 
 const { WordCloud } = await import("@antv/g2plot");
 
-/** The posts whose tags fill the cloud. Defaults to the published posts. */
-const { posts = publishedPosts } = defineProps<{ posts?: Post[] }>();
+/** The words in the cloud, sized by their count. Defaults to the tags of the published posts. */
+const { terms = countTerms(publishedPosts, "tags") } = defineProps<{ terms?: Term[] }>();
 
-const tags = computed(() =>
-  countTerms(posts, "tags").map(({ name, count }) => ({ name, value: count }))
-);
+const tags = computed(() => terms.map(({ name, count }) => ({ name, value: count })));
 
 const emit = defineEmits(["click"]);
 
