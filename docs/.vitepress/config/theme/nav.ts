@@ -23,7 +23,7 @@ const getCategories = (): DefaultTheme.NavItemWithLink[] => {
 export const nav: DefaultTheme.Config["nav"] = [
   {
     text: "Works",
-    link: "/#works",
+    link: "/works",
   },
   {
     text: "Knowledge Base",

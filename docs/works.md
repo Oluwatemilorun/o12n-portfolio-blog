@@ -5,8 +5,6 @@ showComment: false
 markdownStyles: false
 projects: true # the Works cards, from .vitepress/config/projects.ts
 
-# Newest first. A job without `end` is the current one. Add `url` to link the company name, and `remote: true` for a Remote badge.
-# `highlights` and `stack` are optional. Each `stack` entry links to its tag on the Tags & Labels page.
 experience:
   - company: Shortform
     url: https://shortform.com/about

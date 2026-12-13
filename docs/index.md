@@ -18,7 +18,7 @@ hero:
       link: /about/contact
     - theme: alt
       text: See My Works
-      link: "#works"
+      link: "/works"
 
 projects: true # the Works cards, from .vitepress/config/projects.ts
 ---
