@@ -10,17 +10,19 @@ projects: true # the Works cards, from .vitepress/config/projects.ts
 experience:
   - company: Shortform
     url: https://shortform.com/about
-    role: Senior Software Engineer
+    role: Fullstack Software Engineer
     location: California, US
     remote: true
     start: Jan 2022
-    summary: I work with the core and growth teams on features, products and internal tools for readers and writers.
+    summary: I worked across the web app, the iOS and Android apps, the blog and marketing sites and internal tools for writers, dealing mostly on growth experiments and the infrastructure behind content and SEO.
     highlights:
-      - Build MCP servers and Claude integrations that the engineering and content teams use every day.
-      - Built the AI browser extension that summarizes web pages, with a TypeScript frontend and a Python backend on the OpenAI and Claude APIs.
-      - Run zero-downtime PostgreSQL and MySQL upgrades with RDS blue-green deployments.
-      - Mentor junior developers through code reviews and technical specifications.
-    stack: [Vue, TypeScript, Python, AWS, PostgreSQL, MySQL, Claude, MCP]
+      - Built more than a dozen A/B experiments from prototype to wrap-up, across billing, onboarding, user engagement flows and mobile platforms using Mixpanel and GA4 for tracking and analysis.
+      - Managed the company's blog and it's infrastructure by making necessary upgrades to WordPress, PHP, and MySQL, and ensuring smooth operation on Elastic Beanstalk and RDS.
+      - Fixed recurring 502 and 504 errors by tuning PHP-FPM workers and memory limits, sent server logs to CloudWatch, and wrote a script that upgrades plugins across all sites.
+      - Wrote scripts to help fix and manage canonical tags and sitemaps, set which pages search engines index, and ensure appropriate return responses for removed pages.
+      - Led the upgrade of the iOS and Android apps while fixing mobile specific bugs and ensuring compatibility with the latest OS versions.
+      - Build MCP servers and Claude integrations, and helped set up the team's Claude Code workflow.
+    stack: [Vue, TypeScript, Python, Bash, AWS, PostgreSQL, MySQL, Docker, Claude, MCP, PHP, WordPress, Mixpanel, Capacitor, Cordova, Swift, Kotlin, Android, iOS]
 
   - company: CleanMeter
     role: Lead Software Engineer
