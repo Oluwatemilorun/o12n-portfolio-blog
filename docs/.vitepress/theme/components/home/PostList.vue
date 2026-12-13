@@ -10,12 +10,15 @@
       </h3>
       <ul class="post-list">
         <li v-for="post in group.posts" :key="post.url" class="post">
-          <time
-            class="post-date"
-            :datetime="new Date(post.date.time).toISOString()"
-          >
-            {{ post.date.string }}
-          </time>
+          <div class="post-meta">
+            <time
+              class="post-date"
+              :datetime="new Date(post.date.time).toISOString()"
+            >
+              {{ post.date.string }}
+            </time>
+            <span v-if="isArchived(post)" class="post-badge">Archive</span>
+          </div>
           <h4 class="post-title">
             <a :href="withBase(post.url)">{{ post.title }}</a>
           </h4>
@@ -38,7 +41,7 @@
 import { computed } from "vue";
 import { withBase } from "vitepress";
 
-import { groupPostsByYear, type Post } from "../../helpers/posts";
+import { groupPostsByYear, isArchived, type Post } from "../../helpers/posts";
 import { termUrl } from "../../helpers/terms";
 
 const props = defineProps<{ posts: Post[] }>();
@@ -76,6 +79,20 @@ const groups = computed(() => groupPostsByYear(props.posts));
 }
 .post:last-child {
   border-bottom: none;
+}
+.post-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.post-badge {
+  padding: 0 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--vp-c-warning-1);
+  background-color: var(--vp-c-warning-soft);
 }
 .post-date {
   font-size: 13px;
