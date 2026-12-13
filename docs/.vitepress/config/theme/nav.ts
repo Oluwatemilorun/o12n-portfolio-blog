@@ -28,7 +28,7 @@ export const nav: DefaultTheme.Config["nav"] = [
     items: [
       { text: "Posts", link: "/posts", activeMatch: "/posts/" },
       { text: "Tags & Labels", link: "/tags-and-labels", activeMatch: "/tags-and-labels/" },
-      { text: "Archive", link: "/archive", activeMatch: "/archive/" },
+      { text: "Archive", link: "/archives/", activeMatch: "/archives/" },
     ],
     activeMatch: '/posts/'
   },
