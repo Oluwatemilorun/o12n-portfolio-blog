@@ -1,10 +1,7 @@
-import { createContentLoader } from 'vitepress';
-
-import { toPosts, type Post } from './helpers/posts';
+import type { Post } from './helpers/posts';
+import { postsLoader } from './helpers/posts.loader';
 
 declare const data: Post[];
 export { data };
 
-export default createContentLoader('./posts/**/*.md', {
-  transform: (data) => toPosts(data, '/posts/'),
-});
+export default postsLoader;
