@@ -8,6 +8,10 @@
         <template v-else>{{ job.company }}</template><span class="location"> · {{ job.location }}</span>
       </div>
       <p class="summary">{{ job.summary }}</p>
+      <ul v-if="job.highlights?.length" class="highlights">
+        <li v-for="highlight in job.highlights" :key="highlight">{{ highlight }}</li>
+      </ul>
+      <TagList v-if="job.stack?.length" :tags="job.stack" />
     </li>
   </ol>
 </template>
@@ -18,6 +22,7 @@
  *
  * `start` and `end` are shown as written, such as `Jan 2022`. A job without `end` is the current one.
  * With `url`, the company name links to that site in a new tab.
+ * `stack` lists the technologies and tools used, shown as tags that link to the Tags & Labels page.
  */
 interface Job {
   role: string;
@@ -27,6 +32,8 @@ interface Job {
   start: string;
   end?: string;
   summary: string;
+  highlights?: string[];
+  stack?: string[];
 }
 
 /** Jobs in the order to show them, newest first. */
@@ -103,10 +110,18 @@ const { jobs } = defineProps<{ jobs: Job[] }>();
   color: var(--vp-c-text-2);
   font-weight: 400;
 }
-.summary {
+.summary,
+.highlights {
   margin: 12px 0 0;
   color: var(--vp-c-text-2);
   font-size: 15px;
   line-height: 1.6;
+}
+.highlights {
+  padding-left: 18px;
+  list-style: disc;
+}
+.highlights li + li {
+  margin-top: 6px;
 }
 </style>
