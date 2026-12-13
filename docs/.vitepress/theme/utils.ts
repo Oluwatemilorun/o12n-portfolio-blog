@@ -1,3 +1,5 @@
+import type { Post } from "./posts.data.js";
+
 /**
  * Formatting time
  *
@@ -38,3 +40,21 @@ export function goToLink(url: string, paramName: string, paramValue: string) {
   }
 }
 
+/**
+ * Groups posts by year, in the order the posts are given.
+ *
+ * The posts must be sorted by date, as the posts loader returns them, so each new year starts a new group.
+ */
+export function groupPostsByYear(posts: Post[]) {
+  return posts.reduce<{ year: number; posts: Post[] }[]>((groups, post) => {
+    const last = groups[groups.length - 1];
+
+    if (last?.year === post.year) {
+      last.posts.push(post);
+    } else {
+      groups.push({ year: post.year, posts: [post] });
+    }
+
+    return groups;
+  }, []);
+}
