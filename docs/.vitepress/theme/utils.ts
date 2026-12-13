@@ -1,4 +1,4 @@
-import type { Post } from "./posts.data.js";
+import type { Post } from "./post-loader";
 
 /**
  * Formatting time
