@@ -1,24 +1,42 @@
 <template>
   <div class="aside-wrapper">
     <div class="content">
-      <div class="outline-title">Got to Year</div>
-      <ul class="outline-list">
-        <li>
-          <a href="#" title="2024" class="outline-link">2024</a>
-        </li>
-      </ul>
+      <template v-if="groups.length">
+        <div class="outline-title">Go to Year</div>
+        <ul class="outline-list">
+          <li v-for="{ year, posts } in groups" :key="year">
+            <a
+              :href="`#year-${year}`"
+              :title="`${year}: ${posts.length} ${posts.length === 1 ? 'post' : 'posts'}`"
+              class="outline-link"
+            >
+              {{ year }} <span class="outline-count">({{ posts.length }})</span>
+            </a>
+          </li>
+        </ul>
+      </template>
       <div class="outline-title">My Tags</div>
       <Suspense>
-        <Tags @click="handleTagClick" style="height: 80%;" />
+        <Tags @click="handleTagClick" style="height: 80%" />
       </Suspense>
     </div>
   </div>
 </template>
 
 <script lang="ts" setup>
+import { data as posts } from "../../posts.data.js";
+import { groupPostsByYear } from "../../utils.ts";
+
+/**
+ * Years that have posts, newest first.
+ *
+ * Each year links to its heading in PostList.
+ */
+const groups = groupPostsByYear(posts);
+
 const handleTagClick = (tag: string) => {
   console.log(tag);
-}
+};
 </script>
 
 <style scoped>
@@ -50,6 +68,9 @@ const handleTagClick = (tag: string) => {
   text-overflow: ellipsis;
   transition: color 0.5s;
   text-decoration: none;
+}
+.outline-count {
+  color: var(--vp-c-text-3);
 }
 .outline-link:hover,
 .outline-link.active {
