@@ -17,7 +17,7 @@
             >
               {{ post.date.string }}
             </time>
-            <span v-if="isArchived(post)" class="post-badge">Archive</span>
+            <StatusBadge v-if="isArchived(post)">Archive</StatusBadge>
           </div>
           <h4 class="post-title">
             <a :href="withBase(post.url)">{{ post.title }}</a>
@@ -79,15 +79,6 @@ const groups = computed(() => groupPostsByYear(props.posts));
   display: flex;
   align-items: center;
   gap: 8px;
-}
-.post-badge {
-  padding: 0 8px;
-  border-radius: 10px;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 20px;
-  color: var(--vp-c-warning-1);
-  background-color: var(--vp-c-warning-soft);
 }
 .post-date {
   font-size: 13px;
