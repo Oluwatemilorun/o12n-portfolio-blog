@@ -39,11 +39,7 @@ export const nav: DefaultTheme.Config["nav"] = [
     activeMatch: "/posts/",
   },
   {
-    text: "About",
-    items: [
-      { text: "Me", link: "/about/me" },
-      { text: "Contact", link: "/about/contact" },
-    ],
-    activeMatch: "/about/",
+    text: "Contact",
+    link: "/contact",
   },
 ];

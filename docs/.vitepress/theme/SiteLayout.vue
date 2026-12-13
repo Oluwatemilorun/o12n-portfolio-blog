@@ -7,7 +7,7 @@
       </template> -->
 
       <template #home-hero-info-before>
-        <div class="home-greeting">Hello there. I am,</div>
+        <div v-if="page.relativePath === 'index.md'" class="home-greeting">Hello there. I am,</div>
       </template>
 
       <!-- <template #home-hero-info-after>

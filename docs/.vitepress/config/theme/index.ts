@@ -33,7 +33,7 @@ export const themeConfig: DefaultTheme.Config = {
   // @ts-ignore
   articleMetadataConfig: {
     author: 'Isaac Oluwatemilorun', // Global default author name for articles
-    authorLink: '/about/me', // The default link to jump to when clicking the author's name
+    authorLink: '/works', // The default link to jump to when clicking the author's name
   },
 
   footer: {

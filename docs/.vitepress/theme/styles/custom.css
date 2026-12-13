@@ -112,6 +112,13 @@ mjx-container > svg {
   padding-bottom: 12px;
 }
 
+/* Links in a hero tagline, such as the email address on the contact page */
+.VPHero .tagline a {
+  color: var(--vp-c-brand-1);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 /* On phones, show the Works cards in one row that scrolls sideways instead of a long single column */
 @media (max-width: 639px) {
   .VPHome .VPFeatures .items {

@@ -15,7 +15,7 @@ hero:
   actions:
     - theme: brand
       text: Contact Me
-      link: /about/contact
+      link: /contact
     - theme: alt
       text: See My Works
       link: "/works"
