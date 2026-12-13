@@ -8,7 +8,7 @@
   
     <div class="content">
       <div class="content-container">
-        
+        <PostList />
       </div>
       <div class="aside">
         <div class="aside-container">
