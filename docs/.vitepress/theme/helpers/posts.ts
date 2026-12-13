@@ -65,6 +65,31 @@ export function groupPostsByYear(posts: Post[]) {
   }, []);
 }
 
+/** A tag or label, with the number of posts that have it. */
+export interface Term {
+  name: string
+  count: number
+}
+
+/**
+ * Counts how many posts have each tag or label.
+ *
+ * The most used come first. Terms used by the same number of posts are sorted by name.
+ */
+export function countTerms(posts: Post[], field: 'tags' | 'labels'): Term[] {
+  const counts = new Map<string, number>()
+
+  for (const post of posts) {
+    for (const name of post[field]) {
+      counts.set(name, (counts.get(name) ?? 0) + 1)
+    }
+  }
+
+  return [...counts]
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+}
+
 /**
  * Parses a frontmatter date into a sortable timestamp and a display string.
  *
