@@ -29,15 +29,14 @@
       </span>
       <span class="meta-content" v-text="viewCount" :title="String(viewCount)"></span>
     </div>
-    <div class="meta-item" v-if="showCategory">
-      <span class="meta-icon category">
-        <svg role="img" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><title>Category</title><path d="M928 444H820V330.4c0-17.7-14.3-32-32-32H473L355.7 186.2a8.15 8.15 0 0 0-5.5-2.2H96c-17.7 0-32 14.3-32 32v592c0 17.7 14.3 32 32 32h698c13 0 24.8-7.9 29.7-20l134-332c1.5-3.8 2.3-7.9 2.3-12 0-17.7-14.3-32-32-32zM136 256h188.5l119.6 114.4H748V444H238c-13 0-24.8 7.9-29.7 20L136 643.2V256z m635.3 512H159l103.3-256h612.4L771.3 768z"></path></svg>
+    <div class="meta-item" v-if="showLabels && labels.length">
+      <span class="meta-icon label">
+        <svg role="img" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><title>Labels</title><path d="M928 444H820V330.4c0-17.7-14.3-32-32-32H473L355.7 186.2a8.15 8.15 0 0 0-5.5-2.2H96c-17.7 0-32 14.3-32 32v592c0 17.7 14.3 32 32 32h698c13 0 24.8-7.9 29.7-20l134-332c1.5-3.8 2.3-7.9 2.3-12 0-17.7-14.3-32-32-32zM136 256h188.5l119.6 114.4H748V444H238c-13 0-24.8 7.9-29.7 20L136 643.2V256z m635.3 512H159l103.3-256h612.4L771.3 768z"></path></svg>
       </span>
-      <!-- TODO: correct routing -->
       <span class="meta-content">
-        <span v-for="(category, index) in categories" :key="index">
-          <a href="javascript:void(0);" @click="goToLink('/archives', 'category', category)" target="_self" :title="category">{{ category }}</a>
-          <span v-if="index != categories.length - 1">, </span>
+        <span v-for="(label, index) in labels" :key="index">
+          <a href="javascript:void(0);" @click="goToLink('/archives', 'label', label)" target="_self" :title="label">{{ label }}</a>
+          <span v-if="index != labels.length - 1">, </span>
         </span>
       </span>
     </div>
@@ -70,7 +69,7 @@
 
   const props = defineProps({
     article: Object,
-    showCategory: {
+    showLabels: {
       type: Boolean,
       default: true,
     },
@@ -84,16 +83,16 @@
     showViewCount: theme.value.articleMetadataConfig?.showViewCount ?? false,
     viewCount: 0,
     date: new Date(props?.article?.date),
-    categories: props.article?.categories ?? [],
+    labels: props.article?.labels ?? [],
     tags: props.article?.tags ?? [],
-    showCategory: props.showCategory
+    showLabels: props.showLabels
   });
 
   const publishedOn = computed(() => {
     return data.date.toLocaleString('en', { year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' })
   })
   
-  const { isOriginal, author, authorLink, showViewCount, viewCount, date, categories, tags, showCategory } = toRefs(data);
+  const { isOriginal, author, authorLink, showViewCount, viewCount, date, labels, tags, showLabels } = toRefs(data);
 </script>
 
 <style scoped>

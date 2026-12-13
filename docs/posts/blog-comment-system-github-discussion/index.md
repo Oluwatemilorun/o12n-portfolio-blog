@@ -5,7 +5,7 @@ excerpt: "I wanted comments on my static blog without running a backend or handi
 isOriginal: true
 author: Isaac Oluwatemilorun
 date: 2026/12/13 03:00
-categories:
+labels:
  - Tutorials
 tags:
  - GitHub

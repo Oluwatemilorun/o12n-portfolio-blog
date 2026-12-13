@@ -4,7 +4,7 @@ title: Runtime API Examples
 isOriginal: false
 author: Isaac Oluwatemilorun
 date: 2024/09/29 22:25
-categories:
+labels:
  - Ideas
 tags:
  - Typescript
