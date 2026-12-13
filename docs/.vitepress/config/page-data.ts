@@ -1,22 +1,7 @@
 import type { PageData } from 'vitepress';
 
+import { isPostPage } from '../theme/helpers/posts';
 import { projects } from './projects';
-
-/**
- * Folders whose pages are posts.
- */
-const POST_FOLDERS = ['posts', 'drafts', 'archives'];
-
-/**
- * Whether a page is a post that people read.
- *
- * A post is any page inside one of `POST_FOLDERS`, either `<slug>/index.md` or a single `<slug>.md` file.
- * Each folder's own `index.md`, such as the archives listing page, is not a post.
- */
-function isPostPage(relativePath: string) {
-  const [folder, ...rest] = relativePath.split('/');
-  return POST_FOLDERS.includes(folder) && rest.join('/') !== 'index.md';
-}
 
 /**
  * Shows the article metadata and the last updated footer only on posts.
