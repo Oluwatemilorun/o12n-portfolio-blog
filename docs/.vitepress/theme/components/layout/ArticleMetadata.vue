@@ -35,7 +35,7 @@
       </span>
       <span class="meta-content">
         <span v-for="(label, index) in labels" :key="index">
-          <a href="javascript:void(0);" @click="goToLink('/archives', 'label', label)" target="_self" :title="label">{{ label }}</a>
+          <a :href="termUrl('label', label)" :title="label">{{ label }}</a>
           <span v-if="index != labels.length - 1">, </span>
         </span>
       </span>
@@ -46,7 +46,7 @@
       </span>
       <span class="meta-content">
         <span v-for="(tag, index) in tags" :key="index">
-          <a href="javascript:void(0);" @click="goToLink('/archives', 'tag', tag)" target="_self" :title="tag">{{ tag }}</a>
+          <a :href="termUrl('tag', tag)" :title="tag">{{ tag }}</a>
           <span v-if="index != tags.length - 1">, </span>
         </span>
       </span>
@@ -62,7 +62,7 @@
   import relativeTime from 'dayjs/plugin/relativeTime';
   import 'dayjs/locale/en-gb';
 
-  import { goToLink } from '../../helpers/url';
+  import { termUrl } from '../../helpers/terms';
 
   dayjs.extend(relativeTime);
   dayjs.locale('en-gb');
