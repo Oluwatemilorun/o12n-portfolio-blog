@@ -34,5 +34,6 @@ A personal blog and portfolio built with VitePress. Site content is in `docs/`, 
   - `excerpt`: a two- or three-sentence teaser in the author's voice, shown under the title in the home page post list. Write it for someone deciding whether to read the post: what the post covers and why it is worth reading. Do not repeat the description word for word. The build warns about any post without an `excerpt`.
   - `date`: in `YYYY/MM/DD HH:mm` format. The post list sorts and groups posts by this date.
   - `tags`: a short list.
+  - `labels`: usually one broad group for the post, such as `Tutorials`. Tags and labels both link to the Tags & Labels page.
 - Optional frontmatter: `image` and `imageAlt` for the social preview image, `showComment: false` to turn off comments, and `commentNumber` to pin a post to an existing GitHub Discussion.
 - Follow the writing rules in `.claude/references/language.md`.
