@@ -1,6 +1,7 @@
 ---
 title: "Building a Blog Comment System with GitHub Discussions and Gitalk"
 description: "Add a free, self-owned comment section to any static site with Gitalk v2, GitHub Discussions and a small Cloudflare Worker. Plain HTML, CSS and JS."
+excerpt: "I wanted comments on my static blog without running a backend or handing them to Disqus. This is the setup I ended up with: GitHub Discussions stores the comments, Gitalk shows them, and a small Cloudflare Worker keeps the secrets."
 isOriginal: true
 author: Isaac Oluwatemilorun
 date: 2026/12/13 03:00
@@ -11,6 +12,8 @@ tags:
  - Gitalk
  - JavaScript
  - Cloudflare
+ - Vue
+ - VitePress
  - GitHub App
  - Cloudflare Workers
  - Static Sites
