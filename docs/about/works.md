@@ -5,7 +5,7 @@ showComment: false
 markdownStyles: false
 projects: true # the Works cards, from .vitepress/config/projects.ts
 
-# Newest first. A job without `end` is the current one.
+# Newest first. A job without `end` is the current one. Add `url` to link the company name.
 experience:
   - role: Senior Software Engineer
     company: Shortform

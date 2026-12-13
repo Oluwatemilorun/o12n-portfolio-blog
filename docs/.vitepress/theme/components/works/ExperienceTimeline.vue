@@ -4,7 +4,8 @@
       <div class="period">{{ job.start }} – {{ job.end ?? "Present" }}</div>
       <h3 class="role">{{ job.role }}</h3>
       <div class="company">
-        {{ job.company }}<span class="location"> · {{ job.location }}</span>
+        <a v-if="job.url" :href="job.url" target="_blank" rel="noreferrer">{{ job.company }}</a>
+        <template v-else>{{ job.company }}</template><span class="location"> · {{ job.location }}</span>
       </div>
       <ul class="highlights">
         <li v-for="highlight in job.highlights" :key="highlight">{{ highlight }}</li>
@@ -18,10 +19,12 @@
  * One job on the timeline.
  *
  * `start` and `end` are shown as written, such as `Jan 2022`. A job without `end` is the current one.
+ * With `url`, the company name links to that site in a new tab.
  */
 interface Job {
   role: string;
   company: string;
+  url?: string;
   location: string;
   start: string;
   end?: string;
@@ -90,6 +93,13 @@ const { jobs } = defineProps<{ jobs: Job[] }>();
   font-size: 15px;
   font-weight: 500;
   line-height: 24px;
+}
+.company a {
+  color: inherit;
+  text-decoration: none;
+}
+.company a:hover {
+  text-decoration: underline;
 }
 .location {
   color: var(--vp-c-text-2);
