@@ -19,9 +19,17 @@
       <TagList v-if="job.stack?.length" :tags="job.stack" />
     </li>
   </ol>
+  <Suspense v-if="stack.length">
+    <Tags :terms="stack" class="stack-cloud" @click="(name: string) => router.go(termUrl('tag', name))" />
+  </Suspense>
 </template>
 
 <script lang="ts" setup>
+import { useRouter } from "vitepress";
+
+import { countTerms } from "../../helpers/posts";
+import { termUrl } from "../../helpers/terms";
+
 /**
  * One job on the timeline.
  *
@@ -44,9 +52,19 @@ interface Job {
 
 /** Jobs in the order to show them, newest first. */
 const { jobs } = defineProps<{ jobs: Job[] }>();
+
+/** Every job's stack in one word cloud, sized by how many jobs used each technology. */
+const stack = countTerms(jobs, "stack");
+
+const router = useRouter();
 </script>
 
 <style scoped>
+.stack-cloud {
+  max-width: 768px;
+  height: 220px;
+  margin-top: 48px;
+}
 .timeline {
   position: relative;
   max-width: 768px;
