@@ -30,9 +30,14 @@
 }
 .home-content-header {
   position: sticky;
-  top: calc(var(--vp-nav-height));
+  top: 0;
   background-color: var(--vp-c-bg);
   z-index: 1;
+}
+@media (min-width: 960px) {
+  .home-content-header {
+    top: var(--vp-nav-height);
+  }
 }
 .escape-padding {
   margin: 0 -24px;
