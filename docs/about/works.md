@@ -42,17 +42,20 @@ experience:
 
   - company: Rhics Technology
     url: https://rhics.io/about
-    role: Senior Software Engineer
+    role: Software Engineer / Team Lead
     location: London, UK
     remote: true
     start: Nov 2019
     end: Mar 2022
-    summary: I built mobile and web apps for clients, and mentored the junior developers on the team.
+    summary: I led a team of 2-5 developers building mobile and web apps for clients, overseeing project delivery and mentoring junior developers.
     highlights:
-      - Built Android and iOS apps in React Native and Flutter, and web apps in React and Vue.
-      - Packaged apps with Docker and built serverless setups that other projects reuse.
-      - Wrote unit and end-to-end tests with Jest, Mocha and Cypress.
-    stack: [React Native, Flutter, React, Vue, Docker, Serverless, Cypress]
+      - Was the main developer of a fintech app in React Native and TypeScript, building wallets, bank and peer-to-peer transfers, a currency exchange market, and KYC and BVN verification.
+      - Integrated card payments with Checkout.com and 3-D Secure, direct debit and biometric login, and upgraded the app to React Native 0.63 and React Navigation 5.
+      - Set up development, test and production environments with Android and iOS release builds, and published the app store releases.
+      - Built an investment app in Flutter with risk profiling, product recommendations, investment mixes and KYC, and reviewed and merged most of the team's pull requests.
+      - Designed a health facility directory API in Node.js, Express and MongoDB, and later moved it and its Nuxt web app to TypeScript and GraphQL.
+      - Set up linting, Husky and commitlint, and wrote unit and API tests with Jest, Jasmine and Supertest.
+    stack: [React Native, Flutter, Vue, Nuxt, Node.js, GraphQL, MongoDB, Java, Objective-C, .Net, Android, iOS, Python, Flask]
 
   - company: Rainbow Hub
     url: https://www.rainbowhub.studio/
