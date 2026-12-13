@@ -5,13 +5,14 @@ showComment: false
 markdownStyles: false
 projects: true # the Works cards, from .vitepress/config/projects.ts
 
-# Newest first. A job without `end` is the current one. Add `url` to link the company name.
+# Newest first. A job without `end` is the current one. Add `url` to link the company name, and `remote: true` for a Remote badge.
 # `highlights` and `stack` are optional. Each `stack` entry links to its tag on the Tags & Labels page.
 experience:
-  - role: Senior Software Engineer
-    company: Shortform
+  - company: Shortform
     url: https://shortform.com/about
-    location: Remote, California, US
+    role: Senior Software Engineer
+    location: California, US
+    remote: true
     start: Jan 2022
     summary: I work with the core and growth teams on features, products and internal tools for readers and writers.
     highlights:
@@ -21,9 +22,10 @@ experience:
       - Mentor junior developers through code reviews and technical specifications.
     stack: [Vue, TypeScript, Python, AWS, PostgreSQL, MySQL, Claude, MCP]
 
-  - role: Lead Software Engineer
-    company: CleanMeter
-    location: Remote, Fredericton, Canada
+  - company: CleanMeter
+    role: Lead Software Engineer
+    location: Fredericton, Canada
+    remote: true
     start: Oct 2022
     end: Jul 2023
     summary: I led the engineering team and owned the architecture and technical direction of every app.
@@ -33,10 +35,11 @@ experience:
       - Built tools in Rust and TypeScript that generate client libraries from Protobuf schemas, so every service uses the same API types.
     stack: [TypeScript, Node.js, Rust, Protobuf, Google Cloud]
 
-  - role: Senior Software Engineer
-    company: Rhics Technology
+  - company: Rhics Technology
     url: https://rhics.io/about
-    location: Remote, London, UK
+    role: Senior Software Engineer
+    location: London, UK
+    remote: true
     start: Nov 2019
     end: Mar 2022
     summary: I built mobile and web apps for clients, and mentored the junior developers on the team.
@@ -46,9 +49,9 @@ experience:
       - Wrote unit and end-to-end tests with Jest, Mocha and Cypress.
     stack: [React Native, Flutter, React, Vue, Docker, Serverless, Cypress]
 
-  - role: Project Lead / Software Engineer
-    company: Rainbow Hub
+  - company: Rainbow Hub
     url: https://www.rainbowhub.studio/
+    role: Project Lead / Software Engineer
     location: Akure, Nigeria
     start: May 2017
     end: Nov 2019
