@@ -26,6 +26,7 @@ experience:
     role: Lead Software Engineer
     location: Fredericton, Canada
     remote: true
+    partTime: true
     start: Oct 2022
     end: Jul 2023
     summary: I led the engineering team, owned the architecture and technical direction, and built most of the backend.
