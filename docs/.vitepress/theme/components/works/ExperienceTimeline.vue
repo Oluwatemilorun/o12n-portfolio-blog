@@ -7,9 +7,7 @@
         <a v-if="job.url" :href="job.url" target="_blank" rel="noreferrer">{{ job.company }}</a>
         <template v-else>{{ job.company }}</template><span class="location"> · {{ job.location }}</span>
       </div>
-      <ul class="highlights">
-        <li v-for="highlight in job.highlights" :key="highlight">{{ highlight }}</li>
-      </ul>
+      <p class="summary">{{ job.summary }}</p>
     </li>
   </ol>
 </template>
@@ -28,7 +26,7 @@ interface Job {
   location: string;
   start: string;
   end?: string;
-  highlights: string[];
+  summary: string;
 }
 
 /** Jobs in the order to show them, newest first. */
@@ -105,15 +103,10 @@ const { jobs } = defineProps<{ jobs: Job[] }>();
   color: var(--vp-c-text-2);
   font-weight: 400;
 }
-.highlights {
+.summary {
   margin: 12px 0 0;
-  padding-left: 18px;
   color: var(--vp-c-text-2);
   font-size: 15px;
   line-height: 1.6;
-  list-style: disc;
-}
-.highlights li + li {
-  margin-top: 6px;
 }
 </style>
