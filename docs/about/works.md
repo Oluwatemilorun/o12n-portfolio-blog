@@ -32,10 +32,13 @@ experience:
     end: Jul 2023
     summary: I led the engineering team and owned the architecture and technical direction of every app.
     highlights:
-      - Led architecture decisions, code reviews and hiring input.
-      - Designed the event-driven microservices on Google Cloud in TypeScript and Node.js.
-      - Built tools in Rust and TypeScript that generate client libraries from Protobuf schemas, so every service uses the same API types.
-    stack: [TypeScript, Node.js, Rust, Protobuf, Google Cloud]
+      - Led architecture decisions, code reviews and hiring input, and set up conventional commits, linting and pre-commit checks for the team.
+      - Designed the backend as separate admin, partner, user and webhook services on Firebase Cloud Functions, using Express and routing-controllers with shared middleware and error handling.
+      - Built role-based access control for employees, partners and customers with Firebase Auth custom claims, blocking functions and Firestore security rules.
+      - Built the partner onboarding, customer, device, contract, billing and work order features on Firestore.
+      - Integrated Paystack for payments, BoldSign for customer contracts and Microsoft Graph for email, with webhooks for payment and signing events.
+      - Set up GitHub Actions pipelines that deploy the backend to separate development and production Firebase projects.
+    stack: [TypeScript, Node.js, Express, Firebase, Paystack, GitHub Actions]
 
   - company: Rhics Technology
     url: https://rhics.io/about
