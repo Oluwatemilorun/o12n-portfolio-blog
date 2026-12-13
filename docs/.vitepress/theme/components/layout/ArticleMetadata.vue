@@ -63,7 +63,7 @@
   import relativeTime from 'dayjs/plugin/relativeTime';
   import 'dayjs/locale/en-gb';
 
-  import { goToLink } from '../../utils.ts';
+  import { goToLink } from '../../helpers/url';
 
   dayjs.extend(relativeTime);
   dayjs.locale('en-gb');
