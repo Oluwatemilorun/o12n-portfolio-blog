@@ -1,6 +1,6 @@
 import { createContentLoader } from 'vitepress';
 
-import { toPosts, type Post } from './post-loader';
+import { toPosts, type Post } from './helpers/posts';
 
 declare const data: Post[];
 export { data };

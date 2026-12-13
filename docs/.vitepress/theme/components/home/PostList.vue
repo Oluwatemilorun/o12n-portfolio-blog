@@ -38,7 +38,7 @@
 import { computed } from "vue";
 import { withBase } from "vitepress";
 
-import type { Post } from "../../post-loader";
+import type { Post } from "../../helpers/posts";
 import { groupPostsByYear } from "../../utils.ts";
 
 const props = defineProps<{ posts: Post[] }>();

@@ -1,4 +1,4 @@
-import type { Post } from "./post-loader";
+import type { Post } from "./helpers/posts";
 
 /**
  * Formatting time
