@@ -7,6 +7,7 @@
           {{ subtitle }}
         </slot>
       </div>
+      <slot />
     </div>
   </div>
 </template>
