@@ -9,6 +9,4 @@ import { data as posts } from '../.vitepress/theme/archives.data.ts'
 
 # Archives
 
-Posts moved out of the main list on the home page.
-
 <PostList :posts="posts" />
