@@ -24,7 +24,7 @@
           </p>
           <ul v-if="post.tags.length" class="post-tags">
             <li v-for="tag in post.tags" :key="tag" class="post-tag">
-              {{ tag }}
+              <a :href="termUrl('tag', tag)" :title="`Posts tagged ${tag}`">{{ tag }}</a>
             </li>
           </ul>
         </li>
@@ -39,6 +39,7 @@ import { computed } from "vue";
 import { withBase } from "vitepress";
 
 import { groupPostsByYear, type Post } from "../../helpers/posts";
+import { termUrl } from "../../helpers/terms";
 
 const props = defineProps<{ posts: Post[] }>();
 
@@ -115,6 +116,15 @@ const groups = computed(() => groupPostsByYear(props.posts));
   font-size: 12px;
   color: var(--vp-c-text-2);
   background-color: var(--vp-c-default-soft);
+}
+.post-tag a {
+  font-weight: 400;
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.25s;
+}
+.post-tag a:hover {
+  color: var(--vp-c-brand-1);
 }
 .post-empty {
   padding: 32px 0;
