@@ -1,6 +1,5 @@
 import type { DefaultTheme } from 'vitepress';
 import { nav } from './nav';
-import { sidebar } from './sidebar';
 import { localSearchOptions } from './search';
 
 export const themeConfig: DefaultTheme.Config = {

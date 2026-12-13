@@ -5,7 +5,7 @@ export const localSearchOptions: DefaultTheme.LocalSearchOptions = {
     root: {
       translations: {
         button: {
-          buttonText: 'Search site',
+          buttonText: 'Search knowledge base',
           buttonAriaLabel: 'Search'
         },
       }
