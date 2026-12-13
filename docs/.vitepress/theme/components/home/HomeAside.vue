@@ -25,7 +25,7 @@
 
 <script lang="ts" setup>
 import { data as posts } from "../../posts.data.js";
-import { groupPostsByYear } from "../../utils.ts";
+import { groupPostsByYear } from "../../helpers/posts";
 
 /**
  * Years that have posts, newest first.
