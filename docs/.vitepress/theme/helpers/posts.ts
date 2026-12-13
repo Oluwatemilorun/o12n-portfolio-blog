@@ -74,22 +74,24 @@ export function isArchived(post: Post) {
   return post.url.startsWith('/archives/')
 }
 
-/** A tag or label, with the number of posts that have it. */
+/** A tag or label, with the number of items that have it. */
 export interface Term {
   name: string
   count: number
 }
 
 /**
- * Counts how many posts have each tag or label.
+ * Counts how many items have each term in one of their list fields.
  *
- * The most used come first. Terms used by the same number of posts are sorted by name.
+ * For example, `countTerms(posts, 'tags')` counts the posts with each tag, and `countTerms(jobs, 'stack')`
+ * counts the jobs that used each technology. Items without the field are skipped.
+ * The most used come first. Terms used by the same number of items are sorted by name.
  */
-export function countTerms(posts: Post[], field: 'tags' | 'labels'): Term[] {
+export function countTerms<F extends string>(items: Partial<Record<F, string[]>>[], field: F): Term[] {
   const counts = new Map<string, number>()
 
-  for (const post of posts) {
-    for (const name of post[field]) {
+  for (const item of items) {
+    for (const name of item[field] ?? []) {
       counts.set(name, (counts.get(name) ?? 0) + 1)
     }
   }
