@@ -1,8 +1,8 @@
 <template>
   <div class="home-content">
     <HomeSectionHeader
-      title="Knowledge Base"
-      subtitle="Learn. Document. Share."
+      :title="title"
+      :subtitle="subtitle"
       class="escape-padding home-content-header"
     />
   
@@ -23,6 +23,16 @@
 
 <script lang="ts" setup>
 import { data as posts } from "../../posts.data.js";
+
+/**
+ * The text of the sticky section header above the post list.
+ *
+ * The home page uses the defaults. Other pages, such as the posts page, pass their own.
+ */
+const { title = "Knowledge Base", subtitle = "Learn. Document. Share." } = defineProps<{
+  title?: string;
+  subtitle?: string;
+}>();
 </script>
 
 <style scoped>
