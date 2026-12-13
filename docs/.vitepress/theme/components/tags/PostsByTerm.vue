@@ -4,31 +4,32 @@
       <Tags :posts="allPosts" class="tag-cloud" @click="(name: string) => select({ kind: 'tag', name })" />
     </Suspense>
 
-    <section v-for="group in groups" :key="group.kind" class="term-group">
-      <h2 class="term-group-title">{{ group.title }}</h2>
-      <ul v-if="group.terms.length" class="term-list">
-        <li v-for="term in group.terms" :key="term.name">
+    <section class="term-group">
+      <h2 class="term-group-title">Labels</h2>
+      <ul v-if="labels.length" class="term-list">
+        <li v-for="label in labels" :key="label.name">
           <a
-            :href="termUrl(group.kind, term.name)"
+            :href="termUrl('label', label.name)"
             class="term"
-            :class="{ active: isSelected(group.kind, term.name) }"
-            :aria-current="isSelected(group.kind, term.name) ? 'page' : undefined"
+            :class="{ active: isSelected('label', label.name) }"
+            :aria-current="isSelected('label', label.name) ? 'page' : undefined"
           >
-            {{ term.name }}
-            <span class="term-count">{{ term.count }}</span>
+            {{ label.name }}
+            <span class="term-count">{{ label.count }}</span>
           </a>
         </li>
       </ul>
-      <p v-else class="term-empty">No {{ group.title.toLowerCase() }} yet.</p>
+      <p v-else class="term-empty">No labels yet.</p>
     </section>
 
-    <section class="results">
+    <section v-if="selected" class="results">
       <div class="results-header">
         <h2 class="results-title">{{ resultsTitle }}</h2>
-        <a v-if="selected" :href="withBase(TERMS_PAGE)" class="results-clear">Show all posts</a>
+        <a :href="withBase(TERMS_PAGE)" class="results-clear">Clear</a>
       </div>
       <PostList :posts="filteredPosts" />
     </section>
+    <p v-else class="results-hint">Pick a tag in the cloud or a label to see its posts.</p>
   </div>
 </template>
 
@@ -50,17 +51,16 @@ import {
 /** Published and archived posts together, newest first. */
 const allPosts = [...publishedPosts, ...archivedPosts].sort((a, b) => b.date.time - a.date.time);
 
-const groups = [
-  { kind: "tag", title: "Tags", terms: countTerms(allPosts, "tags") },
-  { kind: "label", title: "Labels", terms: countTerms(allPosts, "labels") },
-] satisfies { kind: TermKind; title: string; terms: unknown[] }[];
+/** Labels shown as chips. Tags are picked from the tag cloud instead. */
+const labels = countTerms(allPosts, "labels");
 
 /** The tag or label picked in the URL, such as `?tag=Vue` or `?label=Tutorials`. */
 const selected = ref<SelectedTerm | null>(null);
 
+/** Posts with the picked tag or label. Empty when nothing is picked. */
 const filteredPosts = computed(() => {
   const term = selected.value;
-  if (!term) return allPosts;
+  if (!term) return [];
 
   const field = term.kind === "tag" ? "tags" : "labels";
   return allPosts.filter((post) => post[field].includes(term.name));
@@ -68,7 +68,7 @@ const filteredPosts = computed(() => {
 
 const resultsTitle = computed(() => {
   const term = selected.value;
-  if (!term) return "All posts";
+  if (!term) return "";
 
   const count = filteredPosts.value.length;
   const noun = count === 1 ? "post" : "posts";
@@ -196,6 +196,10 @@ onBeforeUnmount(() => {
   gap: 16px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--vp-c-divider);
+}
+.results-hint {
+  margin-top: 40px;
+  color: var(--vp-c-text-2);
 }
 .results-clear {
   font-size: 14px;
