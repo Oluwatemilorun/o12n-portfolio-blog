@@ -6,4 +6,4 @@ showComment: false
 
 # Tags & Labels
 
-<TagsAndLabels />
+<PostsByTerm />

@@ -1,5 +1,5 @@
 <template>
-  <div class="tags-and-labels" @click="onLinkClick">
+  <div class="posts-by-term" @click="onLinkClick">
     <Suspense>
       <Tags :posts="allPosts" class="tag-cloud" @click="(name: string) => select({ kind: 'tag', name })" />
     </Suspense>
