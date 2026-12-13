@@ -9,6 +9,7 @@ projects: true # the Works cards, from .vitepress/config/projects.ts
 experience:
   - role: Senior Software Engineer
     company: Shortform
+    url: https://shortform.com/about
     location: Remote, California, US
     start: Jan 2022
     highlights:
@@ -16,16 +17,6 @@ experience:
       - Built the AI browser extension that summarizes web pages, with a TypeScript frontend and a Python backend on the OpenAI and Claude APIs.
       - Work on the core platform in Vue.js, TypeScript, Python and AWS, and run zero-downtime PostgreSQL and MySQL upgrades with RDS blue-green deployments.
       - Mentor junior developers through code reviews and technical specifications.
-
-  - role: Senior Software Engineer (Contract)
-    company: Paystack & Federal Airport Authority of Nigeria
-    location: Remote, Lagos, Nigeria
-    start: Feb 2025
-    end: Feb 2026
-    highlights:
-      - Led the design and build of FAAN GoCashless, the cashless payment platform for Nigerian airports, covering checkout, bookings and POS terminals.
-      - Built the Node.js and Express backend, and the user and admin web apps in React and Vite.
-      - Set up CI/CD with GitHub Actions and Docker to deploy to AWS Elastic Beanstalk, and wrote the reliability plan with go/no-go checks for each deployment.
 
   - role: Lead Software Engineer
     company: CleanMeter
@@ -39,6 +30,7 @@ experience:
 
   - role: Senior Software Engineer
     company: Rhics Technology
+    url: https://rhics.io/about
     location: Remote, London, UK
     start: Nov 2019
     end: Mar 2022
@@ -47,17 +39,9 @@ experience:
       - Packaged apps with Docker, built serverless setups that other projects reuse, and wrote unit and end-to-end tests with Jest, Mocha and Cypress.
       - Mentored junior developers, and assigned, reviewed and tested their feature work.
 
-  - role: Senior Software Engineer (Contract)
-    company: Hinge Systems
-    location: Remote
-    start: Jun 2020
-    end: Feb 2021
-    highlights:
-      - Built React Native apps for real-time IoT utility monitoring, with a Ruby on Rails backend that talks to the hardware over WebSockets.
-      - Built Node.js and Flask servers with GraphQL, Firebase and Google Maps, and led a team of 3 developers.
-
   - role: Project Lead / Software Engineer
     company: Rainbow Hub
+    url: https://www.rainbowhub.studio/
     location: Akure, Nigeria
     start: May 2017
     end: Nov 2019
