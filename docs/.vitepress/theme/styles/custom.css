@@ -112,6 +112,30 @@ mjx-container > svg {
   padding-bottom: 12px;
 }
 
+/* On phones, show the Works cards in one row that scrolls sideways instead of a long single column */
+@media (max-width: 639px) {
+  .VPHome .VPFeatures .items {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    /* Run the row to the screen edges, and keep the first card in line with the page margin */
+    margin: -8px -24px;
+    padding: 0 16px;
+    scroll-padding: 0 16px;
+    scrollbar-width: none;
+  }
+
+  .VPHome .VPFeatures .items::-webkit-scrollbar {
+    display: none;
+  }
+
+  .VPHome .VPFeatures .item {
+    /* Narrower than the screen, so the next card's edge shows that the row scrolls */
+    flex: 0 0 85%;
+    scroll-snap-align: start;
+  }
+}
+
 .feature-stack {
   display: inline-flex;
   color: var(--vp-c-text-2);
