@@ -71,7 +71,7 @@ const sectionId = computed(() => {
   max-width: 400px;
   letter-spacing: -0.4px;
   line-height: 40px;
-  font-size: 32px;
+  font-size: 30px;
   font-weight: 700;
   white-space: pre-wrap;
   margin-bottom: 32px;
@@ -80,12 +80,12 @@ const sectionId = computed(() => {
   .subtitle {
     max-width: 576px;
     line-height: 56px;
-    font-size: 48px;
+    font-size: 44px;
   }
 }
 @media (min-width: 960px) {
   .subtitle {
-    max-width: 700px;
+    max-width: 800px;
     line-height: 64px;
     font-size: 56px;
   }

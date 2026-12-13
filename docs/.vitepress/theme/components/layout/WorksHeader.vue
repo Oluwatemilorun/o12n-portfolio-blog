@@ -13,7 +13,7 @@ import { ref } from 'vue';
 
 const sentences = [
   'I Build Backends That Scale.',
-  'I Move Money With APIs.',
+  'I Move Money With Codes.',
   'I Ship Android & iOS Apps.',
   'I Craft Web & Desktop Apps.',
   'I Keep Deploys Boring.',
