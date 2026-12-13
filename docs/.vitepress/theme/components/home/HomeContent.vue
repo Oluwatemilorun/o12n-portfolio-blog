@@ -8,7 +8,7 @@
   
     <div class="content">
       <div class="content-container">
-        <PostList />
+        <PostList :posts="posts" />
       </div>
       <div class="aside">
         <div class="aside-container">
@@ -21,7 +21,9 @@
   </div>
 </template>
 
-<script lang="ts" setup></script>
+<script lang="ts" setup>
+import { data as posts } from "../../posts.data.js";
+</script>
 
 <style scoped>
 .home-content {

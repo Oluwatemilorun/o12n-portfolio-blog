@@ -35,13 +35,16 @@
 </template>
 
 <script lang="ts" setup>
+import { computed } from "vue";
 import { withBase } from "vitepress";
 
-import { data as posts } from "../../posts.data.js";
+import type { Post } from "../../post-loader";
 import { groupPostsByYear } from "../../utils.ts";
 
+const props = defineProps<{ posts: Post[] }>();
+
 /** Posts grouped by year, newest year first. */
-const groups = groupPostsByYear(posts);
+const groups = computed(() => groupPostsByYear(props.posts));
 </script>
 
 <style scoped>
