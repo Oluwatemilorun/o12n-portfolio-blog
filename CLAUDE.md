@@ -22,6 +22,7 @@ A personal blog and portfolio built with VitePress. Site content is in `docs/`, 
 - Never put all changes in one large commit. Split them into small commits, one for each change: for example, a new helper, the component that uses it, a post's content, and formatting-only changes each get their own commit.
 - Order the commits so the site builds after each one.
 - Use the conventional prefixes from the git history: `feat`, `fix`, `chore`, `docs`, `style`.
+- Never add a `Co-Authored-By` trailer or any other Claude attribution to commit messages or pull request descriptions. `.claude/settings.json` also turns this attribution off.
 
 ## Writing blog posts
 
