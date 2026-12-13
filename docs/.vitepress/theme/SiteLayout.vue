@@ -15,7 +15,7 @@
       </template> -->
 
       <template #home-features-before>
-        <WorksHeader />
+        <WorksHeader v-if="frontmatter.features" />
       </template>
 
       <template #doc-after>
