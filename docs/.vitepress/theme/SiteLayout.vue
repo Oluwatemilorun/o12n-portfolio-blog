@@ -19,6 +19,13 @@
       </template>
 
       <template #doc-after>
+        <img
+          v-if="isPostPage(page.relativePath)"
+          :src="withBase('/img/post-waves.gif')"
+          alt=""
+          loading="lazy"
+          class="post-end-image"
+        />
         <Comment v-if="showComment" :key="md5(page.relativePath)" />
       </template>
       <template #aside-top>
@@ -31,8 +38,10 @@
 <script lang="ts" setup>
   import DefaultTheme from 'vitepress/theme';
   import { computed } from 'vue';
-  import { useData } from 'vitepress';
+  import { useData, withBase } from 'vitepress';
   import md5 from 'blueimp-md5';
+
+  import { isPostPage } from './helpers/posts';
 
   const { Layout } = DefaultTheme;
   const { page, frontmatter } = useData();
@@ -48,4 +57,11 @@
   );
 </script>
 
-<style scoped></style>
+<style scoped>
+/* Decorative image at the end of every post, above the comments */
+.post-end-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+</style>
