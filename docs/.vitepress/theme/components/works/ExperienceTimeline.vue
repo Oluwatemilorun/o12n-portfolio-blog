@@ -4,6 +4,7 @@
       <div class="meta">
         <span class="period">{{ job.start }} – {{ job.end ?? "Present" }}</span>
         <StatusBadge v-if="job.remote" type="tip">Remote</StatusBadge>
+        <StatusBadge v-if="job.partTime">Part-time</StatusBadge>
       </div>
       <h3 class="company">
         <a v-if="job.url" :href="job.url" target="_blank" rel="noreferrer">{{ job.company }}</a>
@@ -34,7 +35,8 @@ import { termUrl } from "../../helpers/terms";
  * One job on the timeline.
  *
  * `start` and `end` are shown as written, such as `Jan 2022`. A job without `end` is the current one.
- * With `url`, the company name links to that site in a new tab. `remote: true` adds a Remote badge.
+ * With `url`, the company name links to that site in a new tab. `remote: true` adds a Remote badge,
+ * and `partTime: true` adds a Part-time badge.
  * `stack` lists the technologies and tools used, shown as tags that link to the Tags & Labels page.
  */
 interface Job {
@@ -43,6 +45,7 @@ interface Job {
   role: string;
   location: string;
   remote?: boolean;
+  partTime?: boolean;
   start: string;
   end?: string;
   summary: string;
