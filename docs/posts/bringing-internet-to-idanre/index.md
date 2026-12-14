@@ -19,7 +19,7 @@ imageAlt: "A man on a corrugated iron roof setting up a Starlink dish above a mu
 
 # Bringing Internet to a Remote Community in Idanre: My First Network Engineering Gig
 
-![A man on a corrugated iron roof setting up a Starlink dish above a mud-brick wall](./assets/hero.webp)
+![A man on a corrugated iron roof setting up a Starlink dish above a mud-brick wall](./assets/hero.webp "Me on the rusty roof, mounting the Starlink dish")
 
 I have been interested in network engineering for a while. I want to move into cybersecurity, and I see networking as the place to start. It is hard to protect a network if you do not understand how traffic moves through it.
 
@@ -35,7 +35,7 @@ This was my chance to work on a real project, so I said I would do it myself.
 
 ## Paying for Power with No Signal
 
-The community gets its electricity from an [Okra Solar mesh grid](https://www.okrasolar.com/what-is-a-mesh-grid). Instead of one large power plant, each home has its own solar panels, battery and inverter, and the homes are wired together so they can share power.
+The community gets its electricity from an [Okra Solar mesh grid](https://www.okrasolar.com/what-is-a-mesh-grid). Instead of coming from one large power plant, the power is generated and stored across the community and mostly used where it is made. At the camp, each home has its own solar panels, battery and inverter, and the homes are wired together so they can share power.
 
 ::: side-by-side
 ![An Okra inverter mounted on a mud wall, with a plug and cables connected to it](./assets/okra-inverter.webp "An Okra inverter in one of the homes")
@@ -94,7 +94,7 @@ Then the client priced it. On top of the Starlink kit and subscription, the gate
 
 | Item | Price on Jumia (December 2026) |
 |---|---|
-| [TP-Link ER7212PC](https://www.jumia.com.ng/tp-link-er7212pc-gigabit-vpn-gateway-419225631.html) | ₦310,000 to ₦400,000 |
+| TP-Link ER7212PC | ₦310,000 to ₦400,000 |
 | [Second TP-Link EAP225-Outdoor](https://www.jumia.com.ng/slp/tp-link-eap225/) | ₦134,000 to ₦165,000 |
 | **Extra cost of the first design** | **₦444,000 to ₦565,000** |
 
