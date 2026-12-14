@@ -29,6 +29,7 @@ A personal blog and portfolio built with VitePress. Site content is in `docs/`, 
 
 - Draft new posts in `docs/drafts/<slug>/index.md`. Drafts are only served in dev, and they never show comments. Move a finished post to `docs/posts/<slug>/index.md`.
 - Keep a post's images in an `assets/` folder next to its `index.md`, and link them with relative paths (`./assets/name.webp`). Use WebP.
+- To add a caption to an image, put it in quotes as the image title: `![alt text](./assets/name.webp "Caption")`. An image with a title on its own line renders as a figure, with the caption below it. Keep the alt text a description of the image, and use the caption for context that every reader should see.
 - Every post needs this frontmatter:
   - `title`: shown on the page, in the post list and in social previews.
   - `description`: one sentence for search results and social previews, up to about 160 characters.
