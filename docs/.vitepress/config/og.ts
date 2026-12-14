@@ -154,6 +154,7 @@ export async function copyOgImages(siteConfig: SiteConfig) {
     } catch (err) {
       throw new Error(
         `og image for ${page}: cannot copy "${data.image}" (${(err as Error).message})`,
+        { cause: err },
       )
     }
   }
