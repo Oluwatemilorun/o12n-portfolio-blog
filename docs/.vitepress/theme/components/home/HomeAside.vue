@@ -24,18 +24,26 @@
 </template>
 
 <script lang="ts" setup>
+import { useRouter } from 'vitepress'
+
 import { groupPostsByYear } from '../../helpers/posts'
-import { data as posts } from '../../posts.data.js'
+import { termUrl } from '../../helpers/terms'
+import { data as publishedPosts } from '../../posts.data.js'
 
 /**
  * Years that have posts, newest first.
  *
  * Each year links to its heading in PostList.
  */
-const groups = groupPostsByYear(posts)
+const groups = groupPostsByYear(publishedPosts)
 
+const router = useRouter()
+
+/**
+ * Opens the Tags & Labels page with the clicked tag picked.
+ */
 const handleTagClick = (tag: string) => {
-  console.log(tag)
+  router.go(termUrl('tag', tag))
 }
 </script>
 
