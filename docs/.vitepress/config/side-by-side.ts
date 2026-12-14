@@ -23,6 +23,7 @@ function isImageParagraph(tokens: Token[], idx: number) {
   if (paragraph.tag === 'figure') {
     return true
   }
+
   return loneImage(tokens[idx + 1]) !== undefined
 }
 
@@ -31,12 +32,14 @@ function isImageParagraph(tokens: Token[], idx: number) {
  */
 function findClose(tokens: Token[], open: number) {
   const { level } = tokens[open]
+
   for (let i = open + 1; i < tokens.length; i++) {
     const isClose = tokens[i].type === `container_${NAME}_close`
     if (isClose && tokens[i].level === level) {
       return i
     }
   }
+
   return -1
 }
 
@@ -45,14 +48,17 @@ function findClose(tokens: Token[], open: number) {
  */
 function findImage(tokens: Token[], open: number, close: number) {
   const childLevel = tokens[open].level + 1
+
   for (let i = open + 1; i < close; i++) {
     if (tokens[i].level !== childLevel) {
       continue
     }
+
     if (isImageParagraph(tokens, i)) {
       return i
     }
   }
+
   return -1
 }
 
@@ -62,6 +68,7 @@ function findImage(tokens: Token[], open: number, close: number) {
 function htmlBlock(state: StateCore, content: string) {
   const token = new state.Token('html_block', '', 0)
   token.content = content
+
   return token
 }
 
