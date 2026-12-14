@@ -45,4 +45,7 @@ A personal blog and portfolio built with VitePress. Site content is in `docs/`, 
   - `tags`: a short list.
   - `labels`: usually one broad group for the post, such as `Tutorials`. Tags and labels both link to the Tags & Labels page.
 - Optional frontmatter: `image` and `imageAlt` for the social preview image, `showComment: false` to turn off comments, and `commentNumber` to pin a post to an existing GitHub Discussion.
-- Follow the writing rules in `.claude/references/language.md`.
+- Follow the "AVOID AI language" section of `.claude/references/language.md`. The rest of that file is for issues and specifications.
+- Use the `post` skill (`.claude/skills/post/`) to write, rewrite, review and publish posts. It runs the `/blog` skill's research, writing and review agents with this blog's rules. Where `/blog` and this file disagree, follow this file.
+- Use title case for H1 and H2 headings, and sentence case for H3 and deeper headings.
+- Write headings that say what the section is about. Do not start them with labels such as "The problem:" or "The solution:". Most posts follow the same problem-and-solution order, so these labels repeat across posts and tell the reader nothing; the reader should get that from the body. Write "No Internet, No Power", not "The Problem: The Power Needs Internet".
