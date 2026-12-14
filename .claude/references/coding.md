@@ -84,5 +84,5 @@ A good goal lets you work independently. A weak goal ("make it work") requires c
 * Write one idea per line. Split a compound condition into named variables or early returns.
 * Do not nest ternaries, and do not put a ternary inside a function call or a spread.
 * Narrow a value with a guard instead of chaining non-null assertions (`!`).
-* Keep lines under about 100 characters.
+* Keep lines under 90 characters, the `printWidth` in `.prettierrc`.
 * Short code is not the goal: prefer a few clear lines to one dense line.
