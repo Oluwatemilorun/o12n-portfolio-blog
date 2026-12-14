@@ -1,18 +1,28 @@
 import { withBase } from 'vitepress';
 
-/** Path of the page that lists posts by tag or label. */
+/**
+ * Path of the page that lists posts by tag or label.
+ */
 export const TERMS_PAGE = '/tags-and-labels';
 
-/** Whether a term is a tag or a label. It is also the term's query parameter on the tags page. */
+/**
+ * Whether a term is a tag or a label.
+ *
+ * It is also the term's query parameter on the tags page.
+ */
 export type TermKind = 'tag' | 'label';
 
-/** A tag or label picked on the tags page. */
+/**
+ * A tag or label picked on the tags page.
+ */
 export interface SelectedTerm {
   kind: TermKind;
   name: string;
 }
 
-/** Link to the tags page with one tag or label picked. */
+/**
+ * Link to the tags page with one tag or label picked.
+ */
 export function termUrl(kind: TermKind, name: string) {
   return withBase(`${TERMS_PAGE}?${kind}=${encodeURIComponent(name)}`);
 }

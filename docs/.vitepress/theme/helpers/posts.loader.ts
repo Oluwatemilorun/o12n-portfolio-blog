@@ -13,5 +13,7 @@ export function createPostsLoader(folder: string) {
   });
 }
 
-/** Loads the published posts in `docs/posts/`. */
+/**
+ * Loads the published posts in `docs/posts/`.
+ */
 export const postsLoader = createPostsLoader('posts');

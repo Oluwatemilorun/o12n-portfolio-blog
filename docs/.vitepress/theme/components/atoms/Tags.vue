@@ -10,7 +10,11 @@ import { countTerms, type Term } from "../../helpers/posts";
 
 const { WordCloud } = await import("@antv/g2plot");
 
-/** The words in the cloud, sized by their count. Defaults to the tags of the published posts. */
+/**
+ * The words in the cloud, sized by their count.
+ *
+ * Defaults to the tags of the published posts.
+ */
 const { terms = countTerms(publishedPosts, "tags") } = defineProps<{ terms?: Term[] }>();
 
 const tags = computed(() => terms.map(({ name, count }) => ({ name, value: count })));

@@ -53,10 +53,14 @@ interface Job {
   stack?: string[];
 }
 
-/** Jobs in the order to show them, newest first. */
+/**
+ * Jobs in the order to show them, newest first.
+ */
 const { jobs } = defineProps<{ jobs: Job[] }>();
 
-/** Every job's stack in one word cloud, sized by how many jobs used each technology. */
+/**
+ * Every job's stack in one word cloud, sized by how many jobs used each technology.
+ */
 const stack = countTerms(jobs, "stack");
 
 const router = useRouter();

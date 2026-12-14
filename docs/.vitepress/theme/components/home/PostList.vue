@@ -41,7 +41,9 @@ import { groupPostsByYear, isArchived, type Post } from "../../helpers/posts";
 
 const props = defineProps<{ posts: Post[] }>();
 
-/** Posts grouped by year, newest year first. */
+/**
+ * Posts grouped by year, newest year first.
+ */
 const groups = computed(() => groupPostsByYear(props.posts));
 </script>
 

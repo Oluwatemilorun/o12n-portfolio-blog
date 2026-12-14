@@ -3,7 +3,8 @@ import fg from "fast-glob";
 
 /**
  * Dynamically loads the categories from the /categories directory.
- * Any child directory in /categories becomes a category
+ *
+ * Any child directory in /categories becomes a category.
  */
 const getCategories = (): DefaultTheme.NavItemWithLink[] => {
   return fg

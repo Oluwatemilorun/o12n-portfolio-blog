@@ -48,19 +48,33 @@ import {
   type TermKind,
 } from "../../helpers/terms";
 
-/** Published and archived posts together, newest first. */
+/**
+ * Published and archived posts together, newest first.
+ */
 const allPosts = [...publishedPosts, ...archivedPosts].sort((a, b) => b.date.time - a.date.time);
 
-/** Tags shown in the tag cloud. */
+/**
+ * Tags shown in the tag cloud.
+ */
 const tags = countTerms(allPosts, "tags");
 
-/** Labels shown as chips. Tags are picked from the tag cloud instead. */
+/**
+ * Labels shown as chips.
+ *
+ * Tags are picked from the tag cloud instead.
+ */
 const labels = countTerms(allPosts, "labels");
 
-/** The tag or label picked in the URL, such as `?tag=Vue` or `?label=Tutorials`. */
+/**
+ * The tag or label picked in the URL, such as `?tag=Vue` or `?label=Tutorials`.
+ */
 const selected = ref<SelectedTerm | null>(null);
 
-/** Posts with the picked tag or label. Empty when nothing is picked. */
+/**
+ * Posts with the picked tag or label.
+ *
+ * Empty when nothing is picked.
+ */
 const filteredPosts = computed(() => {
   const term = selected.value;
   if (!term) return [];
@@ -83,7 +97,9 @@ function isSelected(kind: TermKind, name: string) {
   return selected.value?.kind === kind && selected.value.name === name;
 }
 
-/** Picks a term and puts it in the URL, so the page can be shared and the back button works. */
+/**
+ * Picks a term and puts it in the URL, so the page can be shared and the back button works.
+ */
 function select(term: SelectedTerm | null) {
   selected.value = term;
   const url = term ? termUrl(term.kind, term.name) : withBase(TERMS_PAGE);
@@ -114,7 +130,9 @@ function onLinkClick(event: MouseEvent) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-/** Reads the term again when the back or forward button changes the URL. */
+/**
+ * Reads the term again when the back or forward button changes the URL.
+ */
 function onPopState() {
   selected.value = readSelectedTerm(location.search);
 }

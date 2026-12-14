@@ -9,7 +9,9 @@ export interface Post {
     string: string
   }
   year: number
-  /** Short teaser for the post list, from the `excerpt` frontmatter field. */
+  /**
+   * Short teaser for the post list, from the `excerpt` frontmatter field.
+   */
   excerpt: string | undefined
   tags: string[]
   labels: string[]
@@ -90,7 +92,9 @@ export function isPostPage(relativePath: string) {
   return POST_FOLDERS.includes(folder) && rest.join('/') !== 'index.md';
 }
 
-/** A tag or label, with the number of items that have it. */
+/**
+ * A tag or label, with the number of items that have it.
+ */
 export interface Term {
   name: string
   count: number
