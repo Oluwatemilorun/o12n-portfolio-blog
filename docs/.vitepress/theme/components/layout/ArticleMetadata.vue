@@ -99,14 +99,17 @@ dayjs.extend(relativeTime)
 dayjs.locale('en-gb')
 
 const props = defineProps({
-  article: Object,
+  article: {
+    type: Object,
+    default: () => ({}),
+  },
   showLabels: {
     type: Boolean,
     default: true,
   },
 })
 
-const { theme, page } = useData()
+const { theme } = useData()
 const data = reactive({
   isOriginal: props.article?.isOriginal ?? true,
   author: props.article?.author ?? theme.value.articleMetadataConfig.author,
@@ -116,7 +119,6 @@ const data = reactive({
   date: new Date(props?.article?.date),
   labels: props.article?.labels ?? [],
   tags: props.article?.tags ?? [],
-  showLabels: props.showLabels,
 })
 
 const publishedOn = computed(() => {
@@ -129,17 +131,8 @@ const publishedOn = computed(() => {
   })
 })
 
-const {
-  isOriginal,
-  author,
-  authorLink,
-  showViewCount,
-  viewCount,
-  date,
-  labels,
-  tags,
-  showLabels,
-} = toRefs(data)
+const { isOriginal, author, authorLink, showViewCount, viewCount, date, labels, tags } =
+  toRefs(data)
 </script>
 
 <style scoped>
