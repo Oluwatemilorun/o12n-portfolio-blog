@@ -33,6 +33,35 @@
   text-align: center;
 }
 
+.vp-doc .side-by-side {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 24px;
+  align-items: center;
+  margin: 16px 0;
+}
+
+.vp-doc .side-by-side.image-left {
+  grid-template-columns: 2fr 3fr;
+}
+
+.vp-doc .side-by-side > *,
+.vp-doc .side-by-side-text > :first-child {
+  margin-top: 0;
+}
+
+.vp-doc .side-by-side > *,
+.vp-doc .side-by-side-text > :last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 639px) {
+  .vp-doc .side-by-side,
+  .vp-doc .side-by-side.image-left {
+    grid-template-columns: 1fr;
+  }
+}
+
 .VPFeatures .title {
   display: flex;
 }
