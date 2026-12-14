@@ -1,9 +1,9 @@
 ---
 title: "Bringing Internet to a Remote Community in Idanre: My First Network Engineering Gig"
 description: "How a Starlink dish and one TP-Link outdoor access point brought internet to a remote solar-powered community in Idanre, and what we cut to fit the budget."
-excerpt: "The solar power in a remote Idanre community only switches on after a payment, and the payments need internet that the community did not have. This is how we fixed that with Starlink and one outdoor access point, and why the first network design did not survive the budget."
+excerpt: "The solar power in a remote Idanre community only switches on after a payment, and the payments need internet that the community did not have. This is how we fixed that with Starlink and one outdoor access point, and why we cut the first network design to fit the budget."
 author: Isaac Oluwatemilorun
-date: 2026/12/13 20:00
+date: 2026/12/14 17:00
 labels:
  - Stories
 tags:
@@ -11,7 +11,8 @@ tags:
  - Starlink
  - TP-Link
  - Wi-Fi
- - Rural Connectivity
+ - Ethernet
+ - Router
 image: ./assets/hero.webp
 imageAlt: "A man on a corrugated iron roof setting up a Starlink dish above a mud-brick wall in Idanre"
 ---
@@ -73,10 +74,10 @@ flowchart TB
     ap2 -. Wi-Fi .-> users
 ```
 
-1. **The Okra beacon connects to the Starlink router.** It does not depend on the gateway router or the access points, so a fault on the community side cannot stop the beacon.
-2. **A gateway router handles logins.** Each person gets their own username and password. That way we can see who uses the network, cut off unpaid accounts and share the Starlink cost fairly.
-3. **The gateway router powers the access points.** Its PoE (Power over Ethernet) ports send power down the same cable as the data. We do not need a separate power line to each access point.
-4. **Two outdoor access points.** Two units placed apart reach more homes than one.
+1. **The Okra beacon connects to the Starlink router.** It would not depend on the gateway router or the access points, so a fault on the community side could not stop the beacon.
+2. **A gateway router would handle logins.** Each person would get their own username and password. That way we could see who uses the network, cut off unpaid accounts and share the Starlink cost fairly.
+3. **The gateway router would power the access points.** Its PoE (Power over Ethernet) ports send power down the same cable as the data, so we would not need a separate power line to each access point.
+4. **Two outdoor access points.** Two units placed apart would reach more homes than one.
 
 I suggested two TP-Link Omada routers for the gateway. Both have PoE+ ports and a hotspot login page that supports a local account for each user:
 
@@ -108,7 +109,7 @@ The final setup is the Starlink kit, one access point and two Ethernet cables:
 - **Starlink Standard kit (Gen3 router, v4 dish).** The Gen3 router has two Ethernet ports: one for the Okra beacon and one for the community Wi-Fi.
 - **TP-Link EAP225-Outdoor.** This is a weatherproof Wi-Fi access point. It comes with a PoE adapter that powers it through its Ethernet cable.
 - **A short Cat6 cable** from the Starlink router to the PoE adapter.
-- **A 45 m Starlink Ethernet cable** from the PoE adapter indoors to the access point outside. The client already purchased this with the Starlink kit.
+- **A 45 m Starlink Ethernet cable** from the PoE adapter indoors to the access point outside. The client had already bought this with the Starlink kit.
 
 ```mermaid
 flowchart TB
@@ -142,7 +143,7 @@ The new setup works, but it has limits.
 
 **Coverage is limited.** One access point can only reach so far, so homes at the edge of the camp get a weaker signal.
 
-**The beacon shares the network.** The beacon is on just another port of the Starlink router. It does not depend on the access point, but it is on the same network as every Wi-Fi user and shares the same connection. Its payment data is small, so a slow connection affects it less. But anyone with the Wi-Fi password is on the same network as the beacon.
+**The beacon shares the network.** The beacon is on just another port of the Starlink router. It does not depend on the access point, but it is on the same network as every Wi-Fi user and shares the same connection. Its payment data is small, so a slow connection affects it less. But anyone with the Wi-Fi password can reach the beacon.
 
 ## Getting to Legbira and Installing the Network
 
@@ -188,7 +189,7 @@ The best design is the one the client can afford to build. My first plan was tec
 
 Check the price of every part, not only the big ones. We used the 45 m Starlink Ethernet cable, which costs around ₦190,000. Any shielded outdoor Cat6 cable with standard RJ45 connectors would have done the same job for around ₦25,000 to ₦35,000. The difference is about the price of a second EAP225-Outdoor.
 
-The original plan is not dead. The next upgrades are the gateway router, the second access point and individual logins. Those would fix the password, coverage and beacon problems, ease the bandwidth problem, and let the client charge each user for the Wi-Fi.
+We can still build the original plan. The next upgrades are the gateway router, the second access point and individual logins. Those would fix the password and beacon problems, improve coverage, ease the bandwidth problem, and let the client charge each user for the Wi-Fi.
 
 Giving the beacon its own port is not the same as giving it its own network. With a gateway router, I could put the beacon on its own network, away from the people using the Wi-Fi. I warned the client about this, so this lesson is as much for them as for me.
 
