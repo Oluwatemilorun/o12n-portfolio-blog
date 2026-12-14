@@ -53,8 +53,8 @@ const { page, frontmatter } = useData()
 /**
  * Shows the comment section on a page.
  *
- * Comments are on by default. A page turns them off with `showComment: false` in its frontmatter.
- * Drafts never show comments, whatever their frontmatter says.
+ * Comments are on by default. A page turns them off with `showComment: false` in its
+ * frontmatter. Drafts never show comments, whatever their frontmatter says.
  */
 const showComment = computed(
   () =>

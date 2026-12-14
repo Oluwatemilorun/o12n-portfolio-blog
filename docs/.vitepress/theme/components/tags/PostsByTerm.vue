@@ -110,7 +110,9 @@ function isSelected(kind: TermKind, name: string) {
 }
 
 /**
- * Picks a term and puts it in the URL, so the page can be shared and the back button works.
+ * Picks a term and puts it in the URL.
+ *
+ * The URL lets the page be shared and makes the back button work.
  */
 function select(term: SelectedTerm | null) {
   selected.value = term
@@ -122,11 +124,13 @@ function select(term: SelectedTerm | null) {
 }
 
 /**
- * Handles clicks on links to this page, such as the term chips and the tags in the post list.
+ * Handles clicks on links to this page.
  *
- * The VitePress router doesn't reload a page when only its query string changes, so this reads
- * the new term itself. It cancels the click, and the router then leaves the link alone.
- * Clicks with a modifier key still open the link the usual way, for example in a new tab.
+ * These include the term chips and the tags in the post list.
+ * The VitePress router doesn't reload a page when only its query string changes, so this
+ * reads the new term itself. It cancels the click, and the router then leaves the link
+ * alone. Clicks with a modifier key still open the link the usual way, for example in a
+ * new tab.
  */
 function onLinkClick(event: MouseEvent) {
   if (

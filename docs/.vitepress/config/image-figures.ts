@@ -20,7 +20,8 @@ export function loneImage(inline: Token): Token | undefined {
  *
  * `![alt](./image.webp "Caption")` on its own line renders as
  * `<figure><img alt="alt"><figcaption>Caption</figcaption></figure>`
- * instead of `<p><img title="Caption"></p>`, because a figure inside a paragraph is invalid HTML.
+ * instead of `<p><img title="Caption"></p>`,
+ * because a figure inside a paragraph is invalid HTML.
  * Images without a title, or with other text on the same line, are left alone.
  */
 export default function imageFigures(md: MarkdownIt) {

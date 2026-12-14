@@ -3,7 +3,8 @@ import type { DefaultTheme } from 'vitepress'
 /**
  * A project card, in the shape the default theme's home features expect.
  *
- * With `link`, the whole card is a link. The theme opens links to other sites in a new tab.
+ * With `link`, the whole card is a link. The theme opens links to other sites in a new
+ * tab.
  */
 interface Project {
   title: string
@@ -15,8 +16,8 @@ interface Project {
 /**
  * The project cards in the Works section.
  *
- * The home page and the Works page both show them. `addProjects` copies them into the frontmatter of
- * every page that sets `projects: true`.
+ * The home page and the Works page both show them. `addProjects` copies them into the
+ * frontmatter of every page that sets `projects: true`.
  */
 export const projects: Project[] = [
   {

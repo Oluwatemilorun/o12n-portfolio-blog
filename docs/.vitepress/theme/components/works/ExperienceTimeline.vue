@@ -45,10 +45,11 @@ import { termUrl } from '../../helpers/terms'
 /**
  * One job on the timeline.
  *
- * `start` and `end` are shown as written, such as `Jan 2022`. A job without `end` is the current one.
- * With `url`, the company name links to that site in a new tab. `remote: true` adds a Remote badge,
- * and `partTime: true` adds a Part-time badge.
- * `stack` lists the technologies and tools used, shown as tags that link to the Tags & Labels page.
+ * `start` and `end` are shown as written, such as `Jan 2022`. A job without `end` is the
+ * current one. With `url`, the company name links to that site in a new tab.
+ * `remote: true` adds a Remote badge, and `partTime: true` adds a Part-time badge.
+ * `stack` lists the technologies and tools used, shown as tags that link to the Tags &
+ * Labels page.
  */
 interface Job {
   company: string

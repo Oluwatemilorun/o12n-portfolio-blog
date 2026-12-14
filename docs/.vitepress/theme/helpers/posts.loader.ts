@@ -5,7 +5,8 @@ import { toPosts } from './posts'
 /**
  * Creates a build-time loader for the posts in a folder under `docs/`.
  *
- * Use it as the default export of a `*.data.ts` file: VitePress only runs data loaders from files with that name.
+ * Use it as the default export of a `*.data.ts` file: VitePress only runs data loaders
+ * from files with that name.
  */
 export function createPostsLoader(folder: string) {
   return createContentLoader(`./${folder}/**/*.md`, {

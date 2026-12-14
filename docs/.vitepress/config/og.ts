@@ -6,12 +6,12 @@
  *   image: ./assets/hero.webp        # relative to the page's own folder
  *   imageAlt: Describe the image     # optional
  *
- * Relative images get hashed filenames when Vite bundles them, so no fixed URL can point at them.
- * {@link copyOgImages} copies each one to `/{@link OG_DIR}/<page-path>.<ext>` in the build output
- * instead, and {@link ogHead} points the tags there.
+ * Relative images get hashed filenames when Vite bundles them, so no fixed URL can point
+ * at them. {@link copyOgImages} copies each one to `/{@link OG_DIR}/<page-path>.<ext>` in
+ * the build output instead, and {@link ogHead} points the tags there.
  *
- * Absolute paths (`/img/x.png`, served from docs/public) and full URLs are used as-is. Pages without
- * `image` fall back to the site-wide image.
+ * Absolute paths (`/img/x.png`, served from docs/public) and full URLs are used as-is.
+ * Pages without `image` fall back to the site-wide image.
  */
 
 import fs from 'node:fs/promises'
@@ -35,9 +35,9 @@ const isRelative = (src: string) => !/^(https?:)?\/\//.test(src) && !src.startsW
 /**
  * Builds the output path for a page's OG image.
  *
- * The path is relative to the build folder.
- * The page's path, minus `index.md` or `.md`, becomes the file name, and the image keeps its extension.
- * The site root (`index.md`) becomes `index`.
+ * The path is relative to the build folder. The page's path, minus `index.md` or `.md`,
+ * becomes the file name, and the image keeps its extension. The site root (`index.md`)
+ * becomes `index`.
  *
  * `posts/my-post/index.md` + `./assets/hero.webp` -> `<OG_DIR>/posts/my-post.webp`
  */
@@ -50,8 +50,9 @@ function ogImageFile(relativePath: string, image: string) {
 /**
  * Builds a page's canonical URL.
  *
- * The URL comes from the page's source path and is used for the `og:url` tag.
- * Folder pages end with a trailing slash. Single-file pages have no `.html`, to match `cleanUrls`.
+ * The URL comes from the page's source path and is used for the `og:url` tag. Folder
+ * pages end with a trailing slash. Single-file pages have no `.html`, to match
+ * `cleanUrls`.
  *
  * `posts/my-post/index.md` -> `https://site/posts/my-post/`
  * `posts/my-post.md`       -> `https://site/posts/my-post`
@@ -90,10 +91,10 @@ function imageUrl(relativePath: string, image: unknown) {
 /**
  * Builds a page's Open Graph and Twitter card tags.
  *
- * Use it from VitePress's `transformHead` hook.
- * Posts get `og:type` `article`, and every other page gets `website`.
- * Frontmatter `title` and `description` override the page defaults, except on the home page,
- * which always uses the site title. Alt-text tags are added only when the page sets `imageAlt`.
+ * Use it from VitePress's `transformHead` hook. Posts get `og:type` `article`, and every
+ * other page gets `website`. Frontmatter `title` and `description` override the page
+ * defaults, except on the home page, which always uses the site title. Alt-text tags are
+ * added only when the page sets `imageAlt`.
  */
 export function ogHead({ pageData, title, description }: TransformContext): HeadConfig[] {
   const fm = pageData.frontmatter
@@ -104,7 +105,8 @@ export function ogHead({ pageData, title, description }: TransformContext): Head
 
   const tags: HeadConfig[] = [
     ['meta', { property: 'og:type', content: isPost ? 'article' : 'website' }],
-    // The home page's frontmatter title is its hero heading, so it uses the site title instead.
+    // The home page's frontmatter title is its hero heading, so it uses the site title
+    // instead.
     [
       'meta',
       {
@@ -130,11 +132,12 @@ export function ogHead({ pageData, title, description }: TransformContext): Head
 /**
  * Copies relative OG images into the build output.
  *
- * Each page's relative frontmatter `image` is copied to a fixed path with no hash,
- * so the URLs that `ogHead` writes point at real files. Use it from VitePress's `buildEnd` hook.
+ * Each page's relative frontmatter `image` is copied to a fixed path with no hash, so the
+ * URLs that `ogHead` writes point at real files. Use it from VitePress's `buildEnd` hook.
  *
- * Pages with no image, or with a URL or root path as the image, are skipped.
- * The build fails with the page name if an image file cannot be copied, so a missing image is caught early.
+ * Pages with no image, or with a URL or root path as the image, are skipped. The build
+ * fails with the page name if an image file cannot be copied, so a missing image is
+ * caught early.
  */
 export async function copyOgImages(siteConfig: SiteConfig) {
   for (const page of siteConfig.pages) {

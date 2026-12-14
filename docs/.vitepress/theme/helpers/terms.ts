@@ -30,7 +30,8 @@ export function termUrl(kind: TermKind, name: string) {
 /**
  * Reads the picked tag or label from a URL's query string.
  *
- * Returns `null` when the URL has neither `tag` nor `label`. When it has both, the tag wins.
+ * Returns `null` when the URL has neither `tag` nor `label`. When it has both, the tag
+ * wins.
  */
 export function readSelectedTerm(search: string): SelectedTerm | null {
   const query = new URLSearchParams(search)

@@ -54,7 +54,8 @@ export function toPosts(data: ContentData[], indexUrl: string): Post[] {
 /**
  * Groups posts by year, in the order the posts are given.
  *
- * The posts must be sorted by date, as the posts loader returns them, so each new year starts a new group.
+ * The posts must be sorted by date, as the posts loader returns them, so each new year
+ * starts a new group.
  */
 export function groupPostsByYear(posts: Post[]) {
   return posts.reduce<{ year: number; posts: Post[] }[]>((groups, post) => {
@@ -87,8 +88,9 @@ const POST_FOLDERS = ['posts', 'drafts', 'archives']
 /**
  * Whether a page is a post that people read.
  *
- * A post is any page inside one of `POST_FOLDERS`, either `<slug>/index.md` or a single `<slug>.md` file.
- * Each folder's own `index.md`, such as the archives listing page, is not a post.
+ * A post is any page inside one of `POST_FOLDERS`, either `<slug>/index.md` or a single
+ * `<slug>.md` file. Each folder's own `index.md`, such as the archives listing page, is
+ * not a post.
  */
 export function isPostPage(relativePath: string) {
   const [folder, ...rest] = relativePath.split('/')
@@ -106,9 +108,10 @@ export interface Term {
 /**
  * Counts how many items have each term in one of their list fields.
  *
- * For example, `countTerms(posts, 'tags')` counts the posts with each tag, and `countTerms(jobs, 'stack')`
- * counts the jobs that used each technology. Items without the field are skipped.
- * The most used come first. Terms used by the same number of items are sorted by name.
+ * For example, `countTerms(posts, 'tags')` counts the posts with each tag, and
+ * `countTerms(jobs, 'stack')` counts the jobs that used each technology. Items without
+ * the field are skipped. The most used come first. Terms used by the same number of items
+ * are sorted by name.
  */
 export function countTerms<F extends string>(
   items: Partial<Record<F, string[]>>[],
