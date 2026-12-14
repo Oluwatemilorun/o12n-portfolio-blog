@@ -20,6 +20,7 @@ export const head: HeadConfig[] = [
       defer: '',
       src: 'https://cloud.umami.is/script.js',
       'data-website-id': 'cd0ef9e4-f500-4153-bd37-0aad6ddb3fad',
+      'data-domains': 'temilorun.com',
     },
   ],
 
