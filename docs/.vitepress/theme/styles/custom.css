@@ -26,10 +26,10 @@
 }
 
 .vp-doc figcaption {
-  margin-top: 8px;
+  margin-top: 5px;
   color: var(--vp-c-text-2);
-  font-size: 14px;
-  line-height: 22px;
+  font-size: 12px;
+  line-height: 20px;
   text-align: center;
 }
 
