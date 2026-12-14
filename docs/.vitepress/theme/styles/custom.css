@@ -45,7 +45,7 @@ h5 {
   display: grid;
   grid-template-columns: 3fr 2fr;
   gap: 24px;
-  align-items: center;
+  align-items: start;
   margin: 16px 0;
 }
 
