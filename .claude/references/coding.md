@@ -50,6 +50,7 @@ Ask yourself: "Would a senior engineer say this is overcomplicated?"
 ## 5. Comments and code documentation
 
 * Use module and function docstrings and plain comments.
+* Ensure doctstrings title don't exceed one line of 100 characters. Break any other content into subsequent body lines.
 * No decorative banner comments.
 * No historical comments: do not add comments that discuss current code compared to how it was before the change.
 
@@ -77,3 +78,11 @@ For multi-step tasks, prepare and state a brief plan:
 ```
 
 A good goal lets you work independently. A weak goal ("make it work") requires constant clarification.
+
+## 8. Readability
+
+* Write one idea per line. Split a compound condition into named variables or early returns.
+* Do not nest ternaries, and do not put a ternary inside a function call or a spread.
+* Narrow a value with a guard instead of chaining non-null assertions (`!`).
+* Keep lines under about 100 characters.
+* Short code is not the goal: prefer a few clear lines to one dense line.
