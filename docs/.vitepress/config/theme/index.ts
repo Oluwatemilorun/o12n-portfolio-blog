@@ -30,7 +30,7 @@ export const themeConfig: DefaultTheme.Config = {
   ],
 
   // Custom extension: Article metadata configuration
-  // @ts-ignore
+  // @ts-expect-error articleMetadataConfig is not part of VitePress's theme config type
   articleMetadataConfig: {
     author: 'Isaac Oluwatemilorun', // Global default author name for articles
     authorLink: '/works', // The default link to jump to when clicking the author's name
