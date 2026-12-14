@@ -13,6 +13,9 @@ tags:
  - Wi-Fi
  - Ethernet
  - Router
+ - Solar
+ - Okra solar
+ - Access Point
 image: ./assets/hero.webp
 imageAlt: "A man on a corrugated iron roof setting up a Starlink dish above a mud-brick wall in Idanre"
 ---
