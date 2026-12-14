@@ -1,18 +1,18 @@
-import { defineConfig } from 'vite';
-import Components from 'unplugin-vue-components/vite';
-import { ArcoResolver } from 'unplugin-vue-components/resolvers';
+import { ArcoResolver } from 'unplugin-vue-components/resolvers'
+import Components from 'unplugin-vue-components/vite'
+import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [
     Components({
       dirs: ['.vitepress/theme/components'],
       include: [/\.vue$/, /\.vue\?vue/, /\.md$/],
-      resolvers: [ArcoResolver({ sideEffect: true, resolveIcons: true })]
+      resolvers: [ArcoResolver({ sideEffect: true, resolveIcons: true })],
     }),
   ],
   resolve: {
     alias: {
-      'mermaid': 'mermaid/dist/mermaid.esm.mjs',
+      mermaid: 'mermaid/dist/mermaid.esm.mjs',
     },
   },
-});
+})

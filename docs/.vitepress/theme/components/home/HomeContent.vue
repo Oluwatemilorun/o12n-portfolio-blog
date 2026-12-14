@@ -5,7 +5,7 @@
       :subtitle="subtitle"
       class="escape-padding home-content-header"
     />
-  
+
     <div class="content">
       <div class="content-container">
         <PostList :posts="posts" />
@@ -22,17 +22,17 @@
 </template>
 
 <script lang="ts" setup>
-import { data as posts } from "../../posts.data.js";
+import { data as posts } from '../../posts.data.js'
 
 /**
  * The text of the sticky section header above the post list.
  *
  * The home page uses the defaults. Other pages, such as the posts page, pass their own.
  */
-const { title = "Knowledge Base", subtitle = "Learn. Document. Share." } = defineProps<{
-  title?: string;
-  subtitle?: string;
-}>();
+const { title = 'Knowledge Base', subtitle = 'Learn. Document. Share.' } = defineProps<{
+  title?: string
+  subtitle?: string
+}>()
 </script>
 
 <style scoped>

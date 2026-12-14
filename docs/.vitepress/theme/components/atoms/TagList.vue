@@ -7,12 +7,12 @@
 </template>
 
 <script lang="ts" setup>
-import { termUrl } from "../../helpers/terms";
+import { termUrl } from '../../helpers/terms'
 
 /**
  * Tag chips that link to the tag's posts on the Tags & Labels page.
  */
-const { tags } = defineProps<{ tags: string[] }>();
+const { tags } = defineProps<{ tags: string[] }>()
 </script>
 
 <style scoped>

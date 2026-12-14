@@ -1,10 +1,18 @@
+import type { HeadConfig } from 'vitepress'
+
 import { metaData } from './constant'
-import type { HeadConfig } from 'vitepress';
 
 export const head: HeadConfig[] = [
   ['link', { rel: 'icon', type: 'image/png', href: '/favicon.png' }],
   ['meta', { name: 'author', content: 'Isaac Oluwatemilorun' }],
-  ['meta', { name: 'keywords', content: 'portfolio, software, backend, frontend, Isaac, mobile, Oluwatemilorun, O12n' }],
+  [
+    'meta',
+    {
+      name: 'keywords',
+      content:
+        'portfolio, software, backend, frontend, Isaac, mobile, Oluwatemilorun, O12n',
+    },
+  ],
 
   ['meta', { name: 'HandheldFriendly', content: 'True' }],
   ['meta', { name: 'MobileOptimized', content: '320' }],

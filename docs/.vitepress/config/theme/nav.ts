@@ -1,5 +1,5 @@
-import type { DefaultTheme } from "vitepress";
-import fg from "fast-glob";
+import fg from 'fast-glob'
+import type { DefaultTheme } from 'vitepress'
 
 /**
  * Dynamically loads the categories from the /categories directory.
@@ -8,7 +8,7 @@ import fg from "fast-glob";
  */
 const getCategories = (): DefaultTheme.NavItemWithLink[] => {
   return fg
-    .sync("docs/categories/*", {
+    .sync('docs/categories/*', {
       onlyDirectories: true,
       objectMode: true,
     })
@@ -16,31 +16,31 @@ const getCategories = (): DefaultTheme.NavItemWithLink[] => {
       return {
         link: `/categories/${name}`,
         activeMatch: `/categories/${name}`,
-        text: name.replace(/\-/g, " "),
-      };
-    });
-};
+        text: name.replace(/\-/g, ' '),
+      }
+    })
+}
 
-export const nav: DefaultTheme.Config["nav"] = [
+export const nav: DefaultTheme.Config['nav'] = [
   {
-    text: "Works",
-    link: "/works",
+    text: 'Works',
+    link: '/works',
   },
   {
-    text: "Knowledge Base",
+    text: 'Knowledge Base',
     items: [
-      { text: "Posts", link: "/posts", activeMatch: "/posts/" },
+      { text: 'Posts', link: '/posts', activeMatch: '/posts/' },
       {
-        text: "Tags & Labels",
-        link: "/tags-and-labels",
-        activeMatch: "/tags-and-labels",
+        text: 'Tags & Labels',
+        link: '/tags-and-labels',
+        activeMatch: '/tags-and-labels',
       },
-      { text: "Archives", link: "/archives/", activeMatch: "/archives/" },
+      { text: 'Archives', link: '/archives/', activeMatch: '/archives/' },
     ],
-    activeMatch: "/posts/",
+    activeMatch: '/posts/',
   },
   {
-    text: "Contact",
-    link: "/contact",
+    text: 'Contact',
+    link: '/contact',
   },
-];
+]

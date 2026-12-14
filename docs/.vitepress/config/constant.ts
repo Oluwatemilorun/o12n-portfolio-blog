@@ -2,7 +2,8 @@ export const site = 'https://temilorun.com'
 
 export const metaData = {
   title: "Isaac O12n's Portfolio & Knowledge Base",
-  description: 'Personal portfolio and knowledge base of projects, experimentation and discoveries',
+  description:
+    'Personal portfolio and knowledge base of projects, experimentation and discoveries',
   lang: 'en-GB',
   locale: 'en_GB',
   site,
@@ -11,7 +12,7 @@ export const metaData = {
 
 /**
  * Gitalk configuration for comments.
- * 
+ *
  * Comments are stored as GitHub Discussions under the {@link gitalk.category} category.
  */
 export const gitalk = {

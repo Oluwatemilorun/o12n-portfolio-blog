@@ -1,4 +1,4 @@
-import type { DefaultTheme } from 'vitepress';
+import type { DefaultTheme } from 'vitepress'
 
 /**
  * A project card, in the shape the default theme's home features expect.
@@ -6,10 +6,10 @@ import type { DefaultTheme } from 'vitepress';
  * With `link`, the whole card is a link. The theme opens links to other sites in a new tab.
  */
 interface Project {
-  title: string;
-  icon: DefaultTheme.FeatureIcon;
-  details: string;
-  link?: string;
+  title: string
+  icon: DefaultTheme.FeatureIcon
+  details: string
+  link?: string
 }
 
 /**
@@ -40,7 +40,8 @@ export const projects: Project[] = [
   {
     title: 'Teeblends <span class="feature-stack">Backend, Web</span>',
     icon: { src: '/img/projects/teeblends.png', wrap: true, width: '40px' },
-    details: 'The online store for Teeblends Cosmetics, allowing users to browse and purchase products online.',
+    details:
+      'The online store for Teeblends Cosmetics, allowing users to browse and purchase products online.',
   },
   {
     title: 'VGCPORA <span class="feature-stack">Mobile</span>',
@@ -66,4 +67,4 @@ export const projects: Project[] = [
     details:
       'A training management platform that enables employers and employees handle all of their training needs conveniently.',
   },
-];
+]

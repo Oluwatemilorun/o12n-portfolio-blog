@@ -1,4 +1,4 @@
-import type { DefaultTheme } from 'vitepress';
+import type { DefaultTheme } from 'vitepress'
 
 export const localSearchOptions: DefaultTheme.LocalSearchOptions = {
   locales: {
@@ -6,9 +6,9 @@ export const localSearchOptions: DefaultTheme.LocalSearchOptions = {
       translations: {
         button: {
           buttonText: 'Search knowledge base',
-          buttonAriaLabel: 'Search'
+          buttonAriaLabel: 'Search',
         },
-      }
-    }
-  }
-};
+      },
+    },
+  },
+}

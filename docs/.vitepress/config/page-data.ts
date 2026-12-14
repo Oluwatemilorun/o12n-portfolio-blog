@@ -1,7 +1,8 @@
-import type { PageData } from 'vitepress';
+import type { PageData } from 'vitepress'
 
-import { isPostPage } from '../theme/helpers/posts';
-import { projects } from './projects';
+import { isPostPage } from '../theme/helpers/posts'
+
+import { projects } from './projects'
 
 /**
  * Shows the article metadata and the last updated footer only on posts.
@@ -11,10 +12,12 @@ import { projects } from './projects';
  * A post can still hide its metadata with `showArticleMetadata: false` in its frontmatter.
  */
 function limitMetadataToPosts(pageData: PageData) {
-  if (isPostPage(pageData.relativePath)) return;
+  if (isPostPage(pageData.relativePath)) {
+    return
+  }
 
-  pageData.frontmatter.showArticleMetadata = false;
-  pageData.lastUpdated = undefined;
+  pageData.frontmatter.showArticleMetadata = false
+  pageData.lastUpdated = undefined
 }
 
 /**
@@ -23,7 +26,9 @@ function limitMetadataToPosts(pageData: PageData) {
  * The default theme shows `features` from the frontmatter as cards on pages with `layout: home`.
  */
 function addProjects(pageData: PageData) {
-  if (pageData.frontmatter.projects) pageData.frontmatter.features = projects;
+  if (pageData.frontmatter.projects) {
+    pageData.frontmatter.features = projects
+  }
 }
 
 /**
@@ -32,6 +37,6 @@ function addProjects(pageData: PageData) {
  * Use it from VitePress's `transformPageData` hook, which runs after VitePress reads the time from git.
  */
 export function transformPageData(pageData: PageData) {
-  limitMetadataToPosts(pageData);
-  addProjects(pageData);
+  limitMetadataToPosts(pageData)
+  addProjects(pageData)
 }

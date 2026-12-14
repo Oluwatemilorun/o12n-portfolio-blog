@@ -8,7 +8,7 @@
  *
  * `type` picks one of the theme's colours: `warning` (the default) or `tip`.
  */
-const { type = "warning" } = defineProps<{ type?: "warning" | "tip" }>();
+const { type = 'warning' } = defineProps<{ type?: 'warning' | 'tip' }>()
 </script>
 
 <style scoped>

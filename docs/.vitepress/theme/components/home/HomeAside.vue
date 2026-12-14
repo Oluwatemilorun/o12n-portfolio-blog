@@ -17,26 +17,26 @@
       </template>
       <div class="outline-title">My Tags</div>
       <Suspense>
-        <Tags @click="handleTagClick" style="height: 80%" />
+        <Tags style="height: 80%" @click="handleTagClick" />
       </Suspense>
     </div>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { data as posts } from "../../posts.data.js";
-import { groupPostsByYear } from "../../helpers/posts";
+import { groupPostsByYear } from '../../helpers/posts'
+import { data as posts } from '../../posts.data.js'
 
 /**
  * Years that have posts, newest first.
  *
  * Each year links to its heading in PostList.
  */
-const groups = groupPostsByYear(posts);
+const groups = groupPostsByYear(posts)
 
 const handleTagClick = (tag: string) => {
-  console.log(tag);
-};
+  console.log(tag)
+}
 </script>
 
 <style scoped>

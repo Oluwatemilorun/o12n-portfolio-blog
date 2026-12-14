@@ -1,12 +1,12 @@
 // https://vitepress.dev/guide/custom-theme
-import { h } from 'vue'
 import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
-
-import Layout from './SiteLayout.vue'
+import { h } from 'vue'
 
 import './styles/var.css'
 import './styles/custom.css'
+
+import Layout from './SiteLayout.vue'
 
 export default {
   extends: DefaultTheme,
@@ -17,5 +17,5 @@ export default {
   },
   enhanceApp({ app, router, siteData }) {
     // ...
-  }
+  },
 } satisfies Theme

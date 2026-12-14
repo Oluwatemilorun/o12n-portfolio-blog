@@ -1,6 +1,6 @@
-import { createPostsLoader } from './posts.loader';
+import { createPostsLoader } from './posts.loader'
 
 /**
  * Loads the archived posts in `docs/archives/`, built the same way as the published posts.
  */
-export const archivesLoader = createPostsLoader('archives');
+export const archivesLoader = createPostsLoader('archives')

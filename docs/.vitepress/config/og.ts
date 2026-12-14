@@ -9,19 +9,20 @@
  * Relative images get hashed filenames when Vite bundles them, so no fixed URL can point at them.
  * {@link copyOgImages} copies each one to `/{@link OG_DIR}/<page-path>.<ext>` in the build output
  * instead, and {@link ogHead} points the tags there.
- * 
+ *
  * Absolute paths (`/img/x.png`, served from docs/public) and full URLs are used as-is. Pages without
  * `image` fall back to the site-wide image.
  */
 
-import fs from "node:fs/promises";
-import path from "node:path";
-import matter from "gray-matter";
-import type { HeadConfig, SiteConfig, TransformContext } from "vitepress";
+import fs from 'node:fs/promises'
+import path from 'node:path'
 
-import { metaData } from "./constant";
+import matter from 'gray-matter'
+import type { HeadConfig, SiteConfig, TransformContext } from 'vitepress'
 
-const OG_DIR = "posts";
+import { metaData } from './constant'
+
+const OG_DIR = 'posts'
 
 /**
  * Checks whether an image path is relative.
@@ -29,8 +30,7 @@ const OG_DIR = "posts";
  * Relative means relative to the page's own folder.
  * Full URLs, protocol-relative URLs (`//cdn...`) and root paths (`/img/...`) are not.
  */
-const isRelative = (src: string) =>
-  !/^(https?:)?\/\//.test(src) && !src.startsWith("/");
+const isRelative = (src: string) => !/^(https?:)?\/\//.test(src) && !src.startsWith('/')
 
 /**
  * Builds the output path for a page's OG image.
@@ -42,10 +42,9 @@ const isRelative = (src: string) =>
  * `posts/my-post/index.md` + `./assets/hero.webp` -> `<OG_DIR>/posts/my-post.webp`
  */
 function ogImageFile(relativePath: string, image: string) {
-  const page =
-    relativePath.replace(/\/?index\.md$/, "").replace(/\.md$/, "") || "index";
+  const page = relativePath.replace(/\/?index\.md$/, '').replace(/\.md$/, '') || 'index'
 
-  return `${OG_DIR}/${page}${path.extname(image)}`;
+  return `${OG_DIR}/${page}${path.extname(image)}`
 }
 
 /**
@@ -58,8 +57,8 @@ function ogImageFile(relativePath: string, image: string) {
  * `posts/my-post.md`       -> `https://site/posts/my-post`
  */
 function pageUrl(relativePath: string) {
-  const postSlug = relativePath.replace(/index\.md$/, "").replace(/\.md$/, "");
-  return `${metaData.site}/${postSlug}`;
+  const postSlug = relativePath.replace(/index\.md$/, '').replace(/\.md$/, '')
+  return `${metaData.site}/${postSlug}`
 }
 
 /**
@@ -73,19 +72,19 @@ function pageUrl(relativePath: string) {
  * - Relative path: the copy that `copyOgImages` writes at build time.
  */
 function imageUrl(relativePath: string, image: unknown) {
-  if (typeof image !== "string" || !image) {
-    return metaData.image;
+  if (typeof image !== 'string' || !image) {
+    return metaData.image
   }
 
   if (/^https?:\/\//.test(image)) {
-    return image;
+    return image
   }
 
-  if (image.startsWith("/")) {
-    return `${metaData.site}${image}`;
+  if (image.startsWith('/')) {
+    return `${metaData.site}${image}`
   }
 
-  return `${metaData.site}/${ogImageFile(relativePath, image)}`;
+  return `${metaData.site}/${ogImageFile(relativePath, image)}`
 }
 
 /**
@@ -96,44 +95,36 @@ function imageUrl(relativePath: string, image: unknown) {
  * Frontmatter `title` and `description` override the page defaults, except on the home page,
  * which always uses the site title. Alt-text tags are added only when the page sets `imageAlt`.
  */
-export function ogHead({
-  pageData,
-  title,
-  description,
-}: TransformContext): HeadConfig[] {
-  const fm = pageData.frontmatter;
+export function ogHead({ pageData, title, description }: TransformContext): HeadConfig[] {
+  const fm = pageData.frontmatter
   const isPost =
-    /^posts\/.+/.test(pageData.relativePath) &&
-    pageData.relativePath !== "posts/index.md";
-  const isHome = pageData.relativePath === "index.md";
-  const image = imageUrl(pageData.relativePath, fm.image);
+    /^posts\/.+/.test(pageData.relativePath) && pageData.relativePath !== 'posts/index.md'
+  const isHome = pageData.relativePath === 'index.md'
+  const image = imageUrl(pageData.relativePath, fm.image)
 
   const tags: HeadConfig[] = [
-    ["meta", { property: "og:type", content: isPost ? "article" : "website" }],
+    ['meta', { property: 'og:type', content: isPost ? 'article' : 'website' }],
     // The home page's frontmatter title is its hero heading, so it uses the site title instead.
     [
-      "meta",
+      'meta',
       {
-        property: "og:title",
+        property: 'og:title',
         content: isHome ? metaData.title : fm.title || title,
       },
     ],
-    [
-      "meta",
-      { property: "og:description", content: fm.description || description },
-    ],
-    ["meta", { property: "og:url", content: pageUrl(pageData.relativePath) }],
-    ["meta", { property: "og:image", content: image }],
-    ["meta", { name: "twitter:card", content: "summary_large_image" }],
-    ["meta", { name: "twitter:image", content: image }],
-  ];
+    ['meta', { property: 'og:description', content: fm.description || description }],
+    ['meta', { property: 'og:url', content: pageUrl(pageData.relativePath) }],
+    ['meta', { property: 'og:image', content: image }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ['meta', { name: 'twitter:image', content: image }],
+  ]
 
   if (fm.imageAlt) {
-    tags.push(["meta", { property: "og:image:alt", content: fm.imageAlt }]);
-    tags.push(["meta", { name: "twitter:image:alt", content: fm.imageAlt }]);
+    tags.push(['meta', { property: 'og:image:alt', content: fm.imageAlt }])
+    tags.push(['meta', { name: 'twitter:image:alt', content: fm.imageAlt }])
   }
 
-  return tags;
+  return tags
 }
 
 /**
@@ -147,23 +138,23 @@ export function ogHead({
  */
 export async function copyOgImages(siteConfig: SiteConfig) {
   for (const page of siteConfig.pages) {
-    const src = path.join(siteConfig.srcDir, page);
-    const { data } = matter(await fs.readFile(src, "utf8"));
+    const src = path.join(siteConfig.srcDir, page)
+    const { data } = matter(await fs.readFile(src, 'utf8'))
 
-    if (typeof data.image !== "string" || !isRelative(data.image)) {
-      continue;
+    if (typeof data.image !== 'string' || !isRelative(data.image)) {
+      continue
     }
 
-    const from = path.resolve(path.dirname(src), data.image);
-    const to = path.join(siteConfig.outDir, ogImageFile(page, data.image));
+    const from = path.resolve(path.dirname(src), data.image)
+    const to = path.join(siteConfig.outDir, ogImageFile(page, data.image))
 
     try {
-      await fs.mkdir(path.dirname(to), { recursive: true });
-      await fs.copyFile(from, to);
+      await fs.mkdir(path.dirname(to), { recursive: true })
+      await fs.copyFile(from, to)
     } catch (err) {
       throw new Error(
         `og image for ${page}: cannot copy "${data.image}" (${(err as Error).message})`,
-      );
+      )
     }
   }
 }

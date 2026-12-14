@@ -1,7 +1,11 @@
 <template>
   <div class="posts-by-term" @click="onLinkClick">
     <Suspense>
-      <Tags :terms="tags" class="tag-cloud" @click="(name: string) => select({ kind: 'tag', name })" />
+      <Tags
+        :terms="tags"
+        class="tag-cloud"
+        @click="(name: string) => select({ kind: 'tag', name })"
+      />
     </Suspense>
 
     <section class="term-group">
@@ -29,46 +33,50 @@
       </div>
       <PostList :posts="filteredPosts" />
     </section>
-    <p v-else class="results-hint">Pick a tag in the cloud or a label to see its posts.</p>
+    <p v-else class="results-hint">
+      Pick a tag in the cloud or a label to see its posts.
+    </p>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { computed, onBeforeUnmount, onMounted, ref } from "vue";
-import { withBase } from "vitepress";
+import { withBase } from 'vitepress'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
-import { data as publishedPosts } from "../../posts.data.js";
-import { data as archivedPosts } from "../../archives.data.js";
-import { countTerms } from "../../helpers/posts";
+import { data as archivedPosts } from '../../archives.data.js'
+import { countTerms } from '../../helpers/posts'
 import {
-  TERMS_PAGE,
   readSelectedTerm,
-  termUrl,
   type SelectedTerm,
   type TermKind,
-} from "../../helpers/terms";
+  TERMS_PAGE,
+  termUrl,
+} from '../../helpers/terms'
+import { data as publishedPosts } from '../../posts.data.js'
 
 /**
  * Published and archived posts together, newest first.
  */
-const allPosts = [...publishedPosts, ...archivedPosts].sort((a, b) => b.date.time - a.date.time);
+const allPosts = [...publishedPosts, ...archivedPosts].sort(
+  (a, b) => b.date.time - a.date.time,
+)
 
 /**
  * Tags shown in the tag cloud.
  */
-const tags = countTerms(allPosts, "tags");
+const tags = countTerms(allPosts, 'tags')
 
 /**
  * Labels shown as chips.
  *
  * Tags are picked from the tag cloud instead.
  */
-const labels = countTerms(allPosts, "labels");
+const labels = countTerms(allPosts, 'labels')
 
 /**
  * The tag or label picked in the URL, such as `?tag=Vue` or `?label=Tutorials`.
  */
-const selected = ref<SelectedTerm | null>(null);
+const selected = ref<SelectedTerm | null>(null)
 
 /**
  * Posts with the picked tag or label.
@@ -76,36 +84,40 @@ const selected = ref<SelectedTerm | null>(null);
  * Empty when nothing is picked.
  */
 const filteredPosts = computed(() => {
-  const term = selected.value;
-  if (!term) return [];
+  const term = selected.value
+  if (!term) {
+    return []
+  }
 
-  const field = term.kind === "tag" ? "tags" : "labels";
-  return allPosts.filter((post) => post[field].includes(term.name));
-});
+  const field = term.kind === 'tag' ? 'tags' : 'labels'
+  return allPosts.filter((post) => post[field].includes(term.name))
+})
 
 const resultsTitle = computed(() => {
-  const term = selected.value;
-  if (!term) return "";
+  const term = selected.value
+  if (!term) {
+    return ''
+  }
 
-  const count = filteredPosts.value.length;
-  const noun = count === 1 ? "post" : "posts";
-  const verb = term.kind === "tag" ? "tagged" : "labelled";
-  return `${count} ${noun} ${verb} “${term.name}”`;
-});
+  const count = filteredPosts.value.length
+  const noun = count === 1 ? 'post' : 'posts'
+  const verb = term.kind === 'tag' ? 'tagged' : 'labelled'
+  return `${count} ${noun} ${verb} “${term.name}”`
+})
 
 function isSelected(kind: TermKind, name: string) {
-  return selected.value?.kind === kind && selected.value.name === name;
+  return selected.value?.kind === kind && selected.value.name === name
 }
 
 /**
  * Picks a term and puts it in the URL, so the page can be shared and the back button works.
  */
 function select(term: SelectedTerm | null) {
-  selected.value = term;
-  const url = term ? termUrl(term.kind, term.name) : withBase(TERMS_PAGE);
+  selected.value = term
+  const url = term ? termUrl(term.kind, term.name) : withBase(TERMS_PAGE)
 
   if (url !== location.pathname + location.search) {
-    history.pushState({}, "", url);
+    history.pushState({}, '', url)
   }
 }
 
@@ -117,34 +129,46 @@ function select(term: SelectedTerm | null) {
  * Clicks with a modifier key still open the link the usual way, for example in a new tab.
  */
 function onLinkClick(event: MouseEvent) {
-  if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (
+    event.button !== 0 ||
+    event.ctrlKey ||
+    event.metaKey ||
+    event.shiftKey ||
+    event.altKey
+  ) {
+    return
+  }
 
-  const link = (event.target as Element).closest("a");
-  if (!link) return;
+  const link = (event.target as Element).closest('a')
+  if (!link) {
+    return
+  }
 
-  const url = new URL(link.href);
-  if (url.origin !== location.origin || url.pathname !== withBase(TERMS_PAGE)) return;
+  const url = new URL(link.href)
+  if (url.origin !== location.origin || url.pathname !== withBase(TERMS_PAGE)) {
+    return
+  }
 
-  event.preventDefault();
-  select(readSelectedTerm(url.search));
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  event.preventDefault()
+  select(readSelectedTerm(url.search))
+  window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
 /**
  * Reads the term again when the back or forward button changes the URL.
  */
 function onPopState() {
-  selected.value = readSelectedTerm(location.search);
+  selected.value = readSelectedTerm(location.search)
 }
 
 onMounted(() => {
-  selected.value = readSelectedTerm(location.search);
-  window.addEventListener("popstate", onPopState);
-});
+  selected.value = readSelectedTerm(location.search)
+  window.addEventListener('popstate', onPopState)
+})
 
 onBeforeUnmount(() => {
-  window.removeEventListener("popstate", onPopState);
-});
+  window.removeEventListener('popstate', onPopState)
+})
 </script>
 
 <style scoped>
@@ -189,7 +213,9 @@ onBeforeUnmount(() => {
   font-weight: 400;
   color: var(--vp-c-text-1);
   text-decoration: none;
-  transition: color 0.25s, border-color 0.25s;
+  transition:
+    color 0.25s,
+    border-color 0.25s;
 }
 .term:hover,
 .term.active {

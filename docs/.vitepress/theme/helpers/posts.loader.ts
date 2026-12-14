@@ -1,6 +1,6 @@
-import { createContentLoader } from 'vitepress';
+import { createContentLoader } from 'vitepress'
 
-import { toPosts } from './posts';
+import { toPosts } from './posts'
 
 /**
  * Creates a build-time loader for the posts in a folder under `docs/`.
@@ -10,10 +10,10 @@ import { toPosts } from './posts';
 export function createPostsLoader(folder: string) {
   return createContentLoader(`./${folder}/**/*.md`, {
     transform: (data) => toPosts(data, `/${folder}/`),
-  });
+  })
 }
 
 /**
  * Loads the published posts in `docs/posts/`.
  */
-export const postsLoader = createPostsLoader('posts');
+export const postsLoader = createPostsLoader('posts')

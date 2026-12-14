@@ -1,4 +1,4 @@
-import type { ContentData } from 'vitepress';
+import type { ContentData } from 'vitepress'
 
 export interface Post {
   title: string
@@ -25,13 +25,17 @@ export interface Post {
  */
 export function toPosts(data: ContentData[], indexUrl: string): Post[] {
   return data
-    .filter(({ url, frontmatter }) => url !== indexUrl && frontmatter.title && frontmatter.date)
+    .filter(
+      ({ url, frontmatter }) => url !== indexUrl && frontmatter.title && frontmatter.date,
+    )
     .map(({ url, frontmatter }) => {
       if (!frontmatter.excerpt) {
-        console.warn(`[posts] ${url} has no \`excerpt\` in its frontmatter. The post list falls back to its description.`);
+        console.warn(
+          `[posts] ${url} has no \`excerpt\` in its frontmatter. The post list falls back to its description.`,
+        )
       }
 
-      const date = formatDate(frontmatter.date);
+      const date = formatDate(frontmatter.date)
 
       return {
         title: frontmatter.title,
@@ -42,11 +46,10 @@ export function toPosts(data: ContentData[], indexUrl: string): Post[] {
         excerpt: frontmatter.excerpt,
         date,
         year: new Date(date.time).getUTCFullYear(),
-      };
+      }
     })
     .sort((a, b) => b.date.time - a.date.time)
 }
-
 
 /**
  * Groups posts by year, in the order the posts are given.
@@ -55,16 +58,16 @@ export function toPosts(data: ContentData[], indexUrl: string): Post[] {
  */
 export function groupPostsByYear(posts: Post[]) {
   return posts.reduce<{ year: number; posts: Post[] }[]>((groups, post) => {
-    const last = groups[groups.length - 1];
+    const last = groups[groups.length - 1]
 
     if (last?.year === post.year) {
-      last.posts.push(post);
+      last.posts.push(post)
     } else {
-      groups.push({ year: post.year, posts: [post] });
+      groups.push({ year: post.year, posts: [post] })
     }
 
-    return groups;
-  }, []);
+    return groups
+  }, [])
 }
 
 /**
@@ -79,7 +82,7 @@ export function isArchived(post: Post) {
 /**
  * Folders whose pages are posts.
  */
-const POST_FOLDERS = ['posts', 'drafts', 'archives'];
+const POST_FOLDERS = ['posts', 'drafts', 'archives']
 
 /**
  * Whether a page is a post that people read.
@@ -88,8 +91,8 @@ const POST_FOLDERS = ['posts', 'drafts', 'archives'];
  * Each folder's own `index.md`, such as the archives listing page, is not a post.
  */
 export function isPostPage(relativePath: string) {
-  const [folder, ...rest] = relativePath.split('/');
-  return POST_FOLDERS.includes(folder) && rest.join('/') !== 'index.md';
+  const [folder, ...rest] = relativePath.split('/')
+  return POST_FOLDERS.includes(folder) && rest.join('/') !== 'index.md'
 }
 
 /**
@@ -107,7 +110,10 @@ export interface Term {
  * counts the jobs that used each technology. Items without the field are skipped.
  * The most used come first. Terms used by the same number of items are sorted by name.
  */
-export function countTerms<F extends string>(items: Partial<Record<F, string[]>>[], field: F): Term[] {
+export function countTerms<F extends string>(
+  items: Partial<Record<F, string[]>>[],
+  field: F,
+): Term[] {
   const counts = new Map<string, number>()
 
   for (const item of items) {
@@ -134,7 +140,7 @@ function formatDate(raw: string): Post['date'] {
     string: date.toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long',
-      day: 'numeric'
-    })
+      day: 'numeric',
+    }),
   }
 }

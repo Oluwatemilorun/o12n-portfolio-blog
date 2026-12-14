@@ -1,13 +1,13 @@
 import { defineConfig } from 'vitepress'
-import { withMermaid } from 'vitepress-plugin-mermaid';
+import { withMermaid } from 'vitepress-plugin-mermaid'
 
 import { metaData } from './constant'
+import { customElements } from './custom-elements'
 import { head } from './head'
 import { markdown } from './markdown'
-import { customElements } from './custom-elements'
-import { themeConfig } from './theme'
-import { ogHead, copyOgImages } from './og'
+import { copyOgImages, ogHead } from './og'
 import { transformPageData } from './page-data'
+import { themeConfig } from './theme'
 
 const isBuild = process.argv.includes('build')
 
@@ -23,7 +23,7 @@ export default withMermaid(
 
     cleanUrls: true, // remove the trailing .html from URLs.
     lastUpdated: true, // show last updated date and time.
-    
+
     head, // <head> tag in the page HTML.
     transformHead: ogHead, // per-page og:/twitter: tags, image from frontmatter `image`
     transformPageData, // article metadata and last updated footer only on posts

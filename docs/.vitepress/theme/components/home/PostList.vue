@@ -5,16 +5,13 @@
         {{ group.year }}
         <span class="post-year-count">
           {{ group.posts.length }}
-          {{ group.posts.length === 1 ? "post" : "posts" }}
+          {{ group.posts.length === 1 ? 'post' : 'posts' }}
         </span>
       </h3>
       <ul class="post-list">
         <li v-for="post in group.posts" :key="post.url" class="post">
           <div class="post-meta">
-            <time
-              class="post-date"
-              :datetime="new Date(post.date.time).toISOString()"
-            >
+            <time class="post-date" :datetime="new Date(post.date.time).toISOString()">
               {{ post.date.string }}
             </time>
             <StatusBadge v-if="isArchived(post)">Archive</StatusBadge>
@@ -34,17 +31,17 @@
 </template>
 
 <script lang="ts" setup>
-import { computed } from "vue";
-import { withBase } from "vitepress";
+import { withBase } from 'vitepress'
+import { computed } from 'vue'
 
-import { groupPostsByYear, isArchived, type Post } from "../../helpers/posts";
+import { groupPostsByYear, isArchived, type Post } from '../../helpers/posts'
 
-const props = defineProps<{ posts: Post[] }>();
+const props = defineProps<{ posts: Post[] }>()
 
 /**
  * Posts grouped by year, newest year first.
  */
-const groups = computed(() => groupPostsByYear(props.posts));
+const groups = computed(() => groupPostsByYear(props.posts))
 </script>
 
 <style scoped>
