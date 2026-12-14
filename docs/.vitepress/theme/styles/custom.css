@@ -27,6 +27,11 @@ h5 {
   margin: 16px 0;
 }
 
+/* Centre images narrower than the figure, so they line up with the centred caption. */
+.vp-doc figure img {
+  margin: 0 auto;
+}
+
 .vp-doc figcaption {
   margin-top: 5px;
   color: var(--vp-c-text-2);
