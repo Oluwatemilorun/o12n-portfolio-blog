@@ -22,7 +22,7 @@ import type { HeadConfig, SiteConfig, TransformContext } from 'vitepress'
 
 import { metaData } from './constant'
 
-const OG_DIR = 'posts'
+const OG_DIR = 'social'
 
 /**
  * Checks whether an image path is relative.
@@ -39,7 +39,7 @@ const isRelative = (src: string) => !/^(https?:)?\/\//.test(src) && !src.startsW
  * becomes the file name, and the image keeps its extension. The site root (`index.md`)
  * becomes `index`.
  *
- * `posts/my-post/index.md` + `./assets/hero.webp` -> `<OG_DIR>/posts/my-post.webp`
+ * `posts/my-post/index.md` + `./assets/hero.webp` -> `social/posts/my-post.webp`
  */
 function ogImageFile(relativePath: string, image: string) {
   const page = relativePath.replace(/\/?index\.md$/, '').replace(/\.md$/, '') || 'index'
