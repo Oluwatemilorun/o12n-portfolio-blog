@@ -38,7 +38,7 @@ export const themeConfig: DefaultTheme.Config = {
 
   footer: {
     message:
-      'The contents and posts are licensed under the <a href="http://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a>, <br /> and the underlying <a href="https://github.com/Oluwatemilorun/o12n-portfolio-blog">source codes</a> used to build the site, format, and display the contents are released under the <a href="https://github.com/Oluwatemilorun/o12n-portfolio-blog/blob/main/LICENSE-MIT">MIT License</a>.',
+      'Posts are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.<br />The <a href="https://github.com/Oluwatemilorun/o12n-portfolio-blog">source code</a> is released under the <a href="https://github.com/Oluwatemilorun/o12n-portfolio-blog/blob/main/LICENSE-MIT">MIT License</a>.',
     copyright: `Copyright © ${new Date().getFullYear()} <a href="https://github.com/Oluwatemilorun">Isaac Oluwatemilorun</a>`,
   },
 }
