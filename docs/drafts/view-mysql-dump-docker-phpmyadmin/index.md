@@ -107,7 +107,6 @@ services:
       - "127.0.0.1:8090:80"
     environment:
       PMA_HOST: db
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     networks:
       - mysql-phpmyadmin
 
@@ -122,8 +121,6 @@ Here is what each part does:
 - **The network.** Both services join the `mysql-phpmyadmin` network. On a Compose network, containers reach each other by service name, so `PMA_HOST: db` tells phpMyAdmin that MySQL is at the host name `db`.
 - **The start order.** `depends_on` starts MySQL before phpMyAdmin. It does not wait for the import to finish, so phpMyAdmin can open before you are able to log in.
 - **The port.** `127.0.0.1:8090:80` sends `localhost:8090` on your computer to port 80 in the phpMyAdmin container.
-
-<!-- TODO: The phpMyAdmin image does not document MYSQL_ROOT_PASSWORD (it is a MySQL image variable). Either remove that line from the repo's phpmyadmin service, or say here why it is there. -->
 
 ### Only my computer can open it
 
