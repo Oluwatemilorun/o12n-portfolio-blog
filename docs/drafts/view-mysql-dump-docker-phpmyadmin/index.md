@@ -1,7 +1,7 @@
 ---
 title: "How to View a MySQL Dump in Your Browser with Docker and phpMyAdmin"
 description: "Load a MySQL dump into a throwaway Docker container and browse it in phpMyAdmin, without touching your own database server."
-excerpt: "I needed to look inside a MySQL dump from a WordPress project, but I did not want to load it into my local database server. So I set up two containers: one imports the dump, and the other lets me browse it."
+excerpt: "I wanted to browse a MySQL dump in a GUI without importing it into my own database server, so I wrote a small Docker Compose setup that imports it and opens it in phpMyAdmin. Here is how the files fit together, how to use it, and what to do when the import fails. I also cover the simpler option I missed at first."
 isOriginal: true
 author: Isaac Oluwatemilorun
 date: 2026/12/20 15:00
