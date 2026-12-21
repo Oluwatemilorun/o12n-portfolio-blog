@@ -125,7 +125,7 @@ Here is what each part does:
 
 ### Only my computer can open it
 
-Docker's documentation warns that [published ports are open to the outside world](https://docs.docker.com/engine/network/port-publishing/) by default, not only to your own computer. A WordPress dump contains user emails and password hashes, and I do not want other machines on the network to reach them.
+Docker's documentation warns that [published ports are open to the outside world](https://docs.docker.com/engine/network/port-publishing/) by default, not only to your own computer. A dump from a live site often contains user emails and password hashes, and I do not want other machines on the network to reach them.
 
 So the phpMyAdmin port starts with `127.0.0.1`, which means only my computer can open it. MySQL has no published port at all, because phpMyAdmin talks to it over the private network. That also avoids a clash with a MySQL server that already uses port 3306.
 
@@ -222,7 +222,7 @@ The `-v` [deletes the database volume](https://docs.docker.com/reference/cli/doc
 
 Check the error with `docker compose logs db`. After you fix the dump, run the same two commands above. A plain `docker compose up` does not retry the import, because the failed attempt leaves files in the data folder.
 
-An `Unknown collation` error can mean the dump came from MariaDB, which some WordPress hosts use instead of MySQL. The first lines of the file usually say so. In that case, change `image: mysql:8.4` to `image: mariadb:11.8`, then run those two commands. MariaDB prints `MariaDB init process done. Ready for start up.` when the import finishes.
+An `Unknown collation` error can mean the dump came from MariaDB instead of MySQL. The first lines of the file usually say so. In that case, change `image: mysql:8.4` to `image: mariadb:11.8`, then run those two commands. MariaDB prints `MariaDB init process done. Ready for start up.` when the import finishes.
 
 ### MySQL says the input source is a directory
 
