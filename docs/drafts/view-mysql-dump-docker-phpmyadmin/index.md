@@ -203,19 +203,6 @@ For a WordPress dump, `wp_options` is a useful table to open first. It holds the
 
 You can edit rows and run queries here without changing the dump file or the live site, so it is a good place to try a fix first.
 
-### 5. Stop, restart or start over
-
-Which command you use depends on whether you want to keep the database:
-
-| Command                  | What happens                                                                |
-| ------------------------ | --------------------------------------------------------------------------- |
-| `docker compose stop`    | Stops the containers. Your edits are kept.                                  |
-| `docker compose start`   | Starts them again with the same data.                                       |
-| `docker compose down`    | Removes the containers, but leaves the old database volume on disk.         |
-| `docker compose down -v` | Removes the containers and the database volume.                             |
-
-To take a break and keep your edits, use `stop`. When you are done, use `down -v`, so no copy of the data stays behind. To load a newer dump, replace `dump/db.sql` and run `down -v` and then `up -d`.
-
 ## When Something Goes Wrong
 
 ### A new dump does not show up
