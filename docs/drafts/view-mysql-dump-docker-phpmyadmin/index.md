@@ -199,7 +199,9 @@ Open `http://localhost:8090` and log in with your `MYSQL_USER` and `MYSQL_PASSWO
 
 ![phpMyAdmin showing four rows of a wp_options table, including siteurl, home, active_plugins and template](./assets/wp-options-table.webp "The wp_options table in phpMyAdmin, using sample data")
 
+::: info WordPress dumps
 For a WordPress dump, `wp_options` is a useful table to open first. It holds the site URL, the active theme and the list of active plugins. Your tables may start with something other than `wp_`, because WordPress lets each site choose its own prefix.
+:::
 
 You can edit rows and run queries here without changing the dump file or the live site, so it is a good place to try a fix first.
 
