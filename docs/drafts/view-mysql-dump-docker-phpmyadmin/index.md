@@ -27,7 +27,7 @@ I was working on a WordPress project, managing the infrastructure and helping wr
 
 To investigate, I pulled the latest database dump from production so I had an up-to-date copy. The project has a Docker setup that runs the site locally from the source code and that dump, so I could run SQL against the copy without touching the live site.
 
-That works, but it gets tedious when I am looking for a setting and do not know which table holds it, or when I only want to scroll through some rows. A GUI is quicker for that. I tried TablePlus first, but it cannot open a dump file directly. A dump is a text file full of SQL statements, so something has to run them before there are any tables to look at. TablePlus can [import a SQL dump](https://docs.tableplus.com/gui-tools/import-and-export), but it runs the statements against a database you are already connected to.
+That works, but it gets tedious when I am looking for a setting and do not know which table holds it, or when I only want to scroll through some rows. A GUI is quicker for that. I tried TablePlus first, but it cannot open a dump file directly. A dump is a text file full of SQL statements, so something has to run them before there are any tables to look at. TablePlus can [import a SQL dump](https://tableplus.com/docs/gui-tools/import-and-export), but it runs the statements against a database you are already connected to.
 
 I could have imported the dump into the MySQL server on my computer. But the dump was large, and it changes all the time because it copies an active production site. Each time a new dump came in, I would have to drop the old database, create a new one and run the import again from the terminal.
 
@@ -118,7 +118,7 @@ networks:
 
 Here is what each part does:
 
-- **The MySQL version.** `mysql:8.4` is a long-term support release of MySQL. If your production server runs a different version, use the same one here.
+- **The MySQL version.** The image is pinned to `mysql:8.4`, so a new MySQL release does not change the setup without you noticing. If your production server runs a different version, use the same one here.
 - **The dump.** The line under `volumes` mounts `dump/db.sql` from your computer as `/docker-entrypoint-initdb.d/dump.sql` in the MySQL container.
 - **The login details.** Docker Compose [reads the `.env` file](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/) in the project folder and puts its values in place of `${MYSQL_ROOT_PASSWORD}` and the others. On its first start, MySQL sets the root password, creates the `MYSQL_DATABASE` database and creates `MYSQL_USER` with access to it. The dump is imported into that database.
 - **The network.** Both services join the `mysql-phpmyadmin` network. On a Compose network, containers reach each other by service name, so `PMA_HOST: db` tells phpMyAdmin that MySQL is at the host name `db`.
