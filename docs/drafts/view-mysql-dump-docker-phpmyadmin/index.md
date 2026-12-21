@@ -230,7 +230,7 @@ The full error is `Can't initialize batch_readline - may be the input source is 
 
 Some dumps create their own database, with a different name from your `MYSQL_DATABASE`. The user in your `.env` file only has access to `MYSQL_DATABASE`, so phpMyAdmin hides the other one. Log in as `root` with your `MYSQL_ROOT_PASSWORD` to see it.
 
-## Would You Really Need This?
+## Do You Need This?
 
 For that WordPress project, I realised later that I did not. The project's Docker setup already loads the dump into a MySQL container, so I could have published that container's MySQL port and connected TablePlus to it. If your project already runs its database in Docker, try that first. This setup is for a dump that has no project around it, such as a backup someone sends you.
 
