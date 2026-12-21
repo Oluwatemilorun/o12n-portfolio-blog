@@ -41,6 +41,13 @@ h5 {
   font-style: italic;
 }
 
+/* Centre Mermaid diagrams, which are often narrower than the content column. */
+.vp-doc .mermaid {
+  display: flex;
+  justify-content: center;
+  margin: 24px 0;
+}
+
 .vp-doc .side-by-side {
   display: grid;
   grid-template-columns: 3fr 2fr;
