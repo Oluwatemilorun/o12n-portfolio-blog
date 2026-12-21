@@ -67,16 +67,16 @@ The repository has five files:
 ```text
 mysql-database-dump-viewer/
 ├── docker-compose.yml   # the two containers and the network between them
-├── .env                 # database name, user and passwords
-├── .gitignore           # keeps dump files out of Git
+├── .env.example         # template for the database name, user and passwords
+├── .gitignore           # keeps dumps and .env out of Git
 ├── README.md
 └── dump/
     └── README.md        # put your dump here, named db.sql
 ```
 
 - `docker-compose.yml` defines everything that runs. The next section goes through it.
-- `.env` holds the four values MySQL uses when it creates the database: `MYSQL_ROOT_PASSWORD`, `MYSQL_DATABASE`, `MYSQL_USER` and `MYSQL_PASSWORD`. They are empty in the repository, and you fill them in.
-- `.gitignore` has one line, `dump/*.sql`, so Git ignores dumps in that folder.
+- `.env.example` lists the four values MySQL uses when it creates the database: `MYSQL_ROOT_PASSWORD`, `MYSQL_DATABASE`, `MYSQL_USER` and `MYSQL_PASSWORD`. You copy it to `.env` and fill them in.
+- `.gitignore` lists `.env`, `dump/*.sql` and `dump/*.sql.gz`, so your passwords and dumps stay out of Git.
 - `dump/` is where you copy your dump. In the repository it only holds a README, because Git does not keep empty folders.
 
 ## How the Compose File Connects the Parts
@@ -86,7 +86,7 @@ This is the whole `docker-compose.yml`:
 ```yaml
 services:
   db:
-    image: mysql:8.0.36
+    image: mysql:8.4
     volumes:
       - ./dump/db.sql:/docker-entrypoint-initdb.d/dump.sql
     restart: "no"
@@ -116,6 +116,7 @@ networks:
 
 Here is what each part does:
 
+- **The MySQL version.** `mysql:8.4` is a long-term support release of MySQL. If your production server runs a different version, use the same one here.
 - **The dump.** The line under `volumes` mounts `dump/db.sql` from your computer as `/docker-entrypoint-initdb.d/dump.sql` in the MySQL container.
 - **The login details.** Docker Compose [reads the `.env` file](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/) in the project folder and puts its values in place of `${MYSQL_ROOT_PASSWORD}` and the others. On its first start, MySQL sets the root password, creates the `MYSQL_DATABASE` database and creates `MYSQL_USER` with access to it. The dump is imported into that database.
 - **The network.** Both services join the `mysql-phpmyadmin` network. On a Compose network, containers reach each other by service name, so `PMA_HOST: db` tells phpMyAdmin that MySQL is at the host name `db`.
@@ -161,7 +162,13 @@ gunzip -c /path/to/your-dump.sql.gz > ./dump/db.sql
 
 ### 2. Choose the login details
 
-Fill in the `.env` file:
+Copy `.env.example` to `.env`:
+
+```bash
+cp .env.example .env
+```
+
+Then fill in the values:
 
 ```ini
 MYSQL_ROOT_PASSWORD=choose-a-root-password
@@ -170,7 +177,7 @@ MYSQL_USER=viewer
 MYSQL_PASSWORD=choose-a-password
 ```
 
-These are for the new container, so they do not have to match the database the dump came from. Set them before the first start, because MySQL only reads them when it creates the database. Git tracks this file, so do not commit it after you fill it in.
+These are for the new container, so they do not have to match the database the dump came from. Set them before the first start, because MySQL only reads them when it creates the database. Git ignores `.env`, so your passwords stay on your computer.
 
 ### 3. Start the containers
 
@@ -226,7 +233,7 @@ The `-v` [deletes the database volume](https://docs.docker.com/reference/cli/doc
 
 Check the error with `docker compose logs db`. After you fix the dump, run the same two commands above. A plain `docker compose up` does not retry the import, because the failed attempt leaves files in the data folder.
 
-An `Unknown collation` error can mean the dump came from MariaDB, which some WordPress hosts use instead of MySQL. The first lines of the file usually say so. In that case, change `image: mysql:8.0.36` to `image: mariadb:11.8`, then run those two commands. MariaDB prints `MariaDB init process done. Ready for start up.` when the import finishes.
+An `Unknown collation` error can mean the dump came from MariaDB, which some WordPress hosts use instead of MySQL. The first lines of the file usually say so. In that case, change `image: mysql:8.4` to `image: mariadb:11.8`, then run those two commands. MariaDB prints `MariaDB init process done. Ready for start up.` when the import finishes.
 
 ### MySQL says the input source is a directory
 
